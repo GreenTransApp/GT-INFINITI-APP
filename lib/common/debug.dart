@@ -36,8 +36,10 @@ class USER {
   // static String debuggingPassword = "IRFAN123";
   // static String debuggingUserName = "2220569129@OTEX";
   // static String debuggingPassword = "TASNEEM123";
-  static String debuggingUserName = "10420@OTEX";
-  static String debuggingPassword = "10420@123";
+  static String debuggingUserName = "50203@OTTEXGTI";
+  static String debuggingPassword = "ALI@20305";
+  // static String debuggingUserName = "10420@OTEX";
+  // static String debuggingPassword = "10420@123";
   // static String debuggingUserName = "8287371289";
   // static String debuggingPassword = "test@123";
 }

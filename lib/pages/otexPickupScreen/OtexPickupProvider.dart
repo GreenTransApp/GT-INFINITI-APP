@@ -581,6 +581,10 @@ class OtexPickupProvider extends ChangeNotifier {
         "entrylocationlat": position.latitude.toString()?? "",
         "entrylocationlong": position.longitude.toString() ?? "",
         "sendwhatsapp" : sendWhatsapp == true? 'Y' : 'N',
+        "planningdraftcode" : _state.info.planningdraftcode ?? '',
+        "planningid" : _state.info.planningid?.toString() ?? '',
+
+
         // "oamount" :isNullOrEmpty( _state.info.oAmount.toString()) ? 0 : _state.info.oAmount.toString()
       };
     }

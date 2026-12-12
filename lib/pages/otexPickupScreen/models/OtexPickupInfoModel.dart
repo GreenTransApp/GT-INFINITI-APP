@@ -136,6 +136,8 @@ class OtexPickupInfoModel {
   final int? jobid;
   final String? signimagepath;
   final String? issplitorder;
+  final String? planningdraftcode;
+  final int? planningid;
 
   OtexPickupInfoModel({
     this.commandStatus,
@@ -247,7 +249,9 @@ class OtexPickupInfoModel {
     this.autoSendEmail,
     this.jobid,
     this.signimagepath,
-    this.issplitorder
+    this.issplitorder,
+    this.planningdraftcode,
+    this.planningid,
   });
 
   factory OtexPickupInfoModel.fromJson(Map<String, dynamic> json) {
@@ -362,6 +366,8 @@ class OtexPickupInfoModel {
       jobid: json['jobid'],
       signimagepath: json['signimagepath'],
       issplitorder: json['issplitorder'],
+      planningdraftcode: json['planningdraftcode'],
+      planningid: json['planningid']
     );
   }
 
@@ -472,6 +478,8 @@ class OtexPickupInfoModel {
       'jobid': jobid,
       'signimagepath': signimagepath,
       'issplitorder': issplitorder,
+      'planningdraftcode': planningdraftcode,
+      'planningid': planningid,
     };
   }
 
@@ -584,6 +592,8 @@ class OtexPickupInfoModel {
     int? jobid,
     String? signimagepath,
     String? issplitorder,
+    String? planningdraftcode,
+    int? planningid,
   }) {
     return OtexPickupInfoModel(
         commandStatus: commandStatus ?? this.commandStatus,
@@ -697,6 +707,8 @@ class OtexPickupInfoModel {
         jobid: jobid ??this.jobid,
         signimagepath: signimagepath ??this.signimagepath,
         issplitorder: issplitorder ??this.issplitorder,
+        planningdraftcode: planningdraftcode ??this.planningdraftcode,
+        planningid: planningid ??this.planningid
         );
   }
 }

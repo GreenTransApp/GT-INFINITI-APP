@@ -1886,10 +1886,11 @@ class _RouteDetailTileState extends State<DeliveryDetailTile> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Header with ID and Status
-
+        
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+             
               Container(
                 padding: EdgeInsets.symmetric(
                     horizontal: SizeConfig.horizontalPadding,
@@ -3035,4 +3036,1160 @@ class _RouteDetailTileState extends State<DeliveryDetailTile> {
       ),
     );
   }
+
+  //////////  Direct Delivery  With DRS-------------------------------------------
+  
+  
+  //  Widget directDeliveryConsignmentCard_BKP() {
+  //   return Container(
+  //     decoration: BoxDecoration(
+  //       color: cardBgColor,
+  //       borderRadius: BorderRadius.circular(12),
+  //     ),
+  //     child: Column(
+  //       crossAxisAlignment: CrossAxisAlignment.start,
+  //       children: [
+  //         // Header with ID and Status
+        
+  //         Column(
+  //           crossAxisAlignment: CrossAxisAlignment.start,
+  //           children: [
+             
+  //             Container(
+  //               padding: EdgeInsets.symmetric(
+  //                   horizontal: SizeConfig.horizontalPadding,
+  //                   vertical: SizeConfig.smallVerticalPadding),
+  //               decoration: BoxDecoration(
+  //                 color: cardHeaderColor,
+  //                 borderRadius: const BorderRadius.vertical(
+  //                   top: Radius.circular(12.0),
+  //                 ),
+  //               ),
+  //               child: Row(
+  //                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //                 children: [
+  //                   Flexible(
+  //                     child: Text(
+  //                       '${widget.model.grno}/${isNullOrEmpty(widget.model.orderid.toString()) ? "" : widget.model.orderid}',
+  //                       style: TextStyle(
+  //                         fontWeight: FontWeight.w600,
+  //                         color: CommonColors.White,
+  //                         fontSize: SizeConfig.mediumTextSize,
+  //                       ),
+  //                     ),
+  //                   ),
+  //                   const SizedBox(width: 12),
+  //                   // Stop badge next to GR No
+  //                   Flexible(
+  //                     child: Row(
+  //                       mainAxisSize: MainAxisSize.min,
+  //                       mainAxisAlignment: MainAxisAlignment.end,
+  //                       children: [
+  //                         Flexible(
+  //                           child: Container(
+  //                             padding: EdgeInsets.symmetric(
+  //                               horizontal: SizeConfig.smallHorizontalPadding,
+  //                               // vertical: SizeConfig.smallVerticalPadding
+  //                             ),
+  //                             decoration: BoxDecoration(
+  //                               color: CommonColors.white!,
+  //                               // .withAlpha((0.1 * 255).round()),
+  //                               borderRadius: BorderRadius.circular(18),
+  //                             ),
+  //                             child: Text(
+  //                               'Stop ${modelDetail.sequenceno} / ${modelDetail.consignmenttypeview}',
+  //                               style: TextStyle(
+  //                                 fontSize: SizeConfig.mediumTextSize,
+  //                                 fontWeight: FontWeight.bold,
+  //                                 color: statusIconColor,
+  //                                 overflow: TextOverflow.ellipsis,
+  //                               ),
+  //                             ),
+  //                           ),
+  //                         ),
+  //                         const SizedBox(width: 4),
+  //                         PopupMenuButton<String>(
+  //                           icon: Container(
+  //                               decoration: BoxDecoration(
+  //                                 shape: BoxShape.circle,
+  //                                 border: Border.all(
+  //                                   color: CommonColors.white!, // Border color
+  //                                   width: 2.0, // Border thickness
+  //                                 ),
+  //                               ),
+  //                               child: Icon(
+  //                                 Icons.more_vert,
+  //                                 color: CommonColors.white,
+  //                               )),
+  //                           onSelected: (value) {
+  //                             switch (value) {
+  //                               case 'enquiry':
+  //                                 // Get.to(OtexPickupScreen(
+  //                                 //   transactionId: isNullOrEmpty(widget
+  //                                 //           .model.transactionid
+  //                                 //           .toString())
+  //                                 //       ? '0'
+  //                                 //       : widget.model.transactionid
+  //                                 //           .toString(),
+  //                                 //   grno: widget.model.grno.toString(),
+  //                                 //   orderid: isNullOrEmpty(widget
+  //                                 //           .model.orderid
+  //                                 //           .toString())
+  //                                 //       ? '0'
+  //                                 //       : widget.model.orderid.toString(),
+  //                                 //   isReadOnly: true,
+  //                                 // ));
+
+  //                                 LmdMenuModel? targetMenu;
+  //                                 try {
+  //                                   targetMenu = widget.menuList.firstWhere(
+  //                                       (element) =>
+  //                                           element.tag?.toString() ==
+  //                                           MenuTags.PICKUP.name.toString());
+  //                                   {
+  //                                     {
+  //                                       menuCode =
+  //                                           targetMenu.menuCode.toString();
+  //                                     }
+  //                                   }
+  //                                 } catch (e) {
+  //                                   targetMenu = null;
+  //                                 }
+
+  //                                 if (isNullOrEmpty(widget.model.generatedGr)) {
+  //                                   failToast("Consignment# is not  found.");
+  //                                   return;
+  //                                 } else {
+  //                                   Get.to(ConsignmentEnquiryPage(
+  //                                     consignmentNo:
+  //                                         widget.model.generatedGr.toString(),
+  //                                     tripid: widget.model.tripid ?? 0,
+  //                                   ));
+  //                                 }
+  //                                 break;
+  //                               case 'share':
+  //                                 LmdMenuModel? targetMenu;
+  //                                 try {
+  //                                   targetMenu = widget.menuList.firstWhere(
+  //                                       (element) =>
+  //                                           element.tag?.toString() ==
+  //                                           MenuTags.PICKUP.name.toString());
+  //                                   {
+  //                                     {
+  //                                       menuCode =
+  //                                           targetMenu.menuCode.toString();
+  //                                     }
+  //                                   }
+  //                                 } catch (e) {
+  //                                   targetMenu = null;
+  //                                 }
+
+  //                                 getBookingPrintLink(menuCode);
+  //                                 break;
+  //                               case 'map':
+  //                                 {
+  //                                   // we have to pass lattitude and longitude of the consignment.
+  //                                   // used static for testing.
+  //                                   navigateToLocation(
+  //                                       latitude:
+  //                                           widget.model.deliverylat.toString(),
+  //                                       longitude: widget.model.deliverylong
+  //                                           .toString());
+  //                                 }
+  //                                 break;
+  //                             }
+  //                           },
+  //                           itemBuilder: (context) => [
+  //                             if (widget.model.consignmenttype == 'P' &&
+  //                                 status == 'Picked')
+  //                               const PopupMenuItem(
+  //                                 value: 'enquiry',
+  //                                 child: Row(
+  //                                   children: [
+  //                                     Icon(
+  //                                       Icons.contact_support_rounded,
+  //                                       size: 20,
+  //                                     ),
+  //                                     SizedBox(
+  //                                       width: 4,
+  //                                     ),
+  //                                     Text('Enquiry')
+  //                                   ],
+  //                                 ),
+  //                               ),
+  //                             if (widget.model.consignmenttype == 'P' &&
+  //                                 status == 'Picked')
+  //                               const PopupMenuItem(
+  //                                 value: 'share',
+  //                                 child: Row(
+  //                                   children: [
+  //                                     Icon(
+  //                                       Icons.share_rounded,
+  //                                       size: 20,
+  //                                     ),
+  //                                     SizedBox(
+  //                                       width: 4,
+  //                                     ),
+  //                                     Text('Share')
+  //                                   ],
+  //                                 ),
+  //                               ),
+  //                             const PopupMenuItem(
+  //                               value: 'map',
+  //                               child: Row(
+  //                                 children: [
+  //                                   Icon(
+  //                                     Icons.location_on_rounded,
+  //                                     size: 20,
+  //                                   ),
+  //                                   SizedBox(
+  //                                     width: 4,
+  //                                   ),
+  //                                   Text('Map')
+  //                                 ],
+  //                               ),
+  //                             ),
+  //                           ],
+  //                         ),
+  //                       ],
+  //                     ),
+  //                   )
+  //                 ],
+  //               ),
+  //             ),
+  //             const SizedBox(height: 4),
+  //             Row(
+  //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //               children: [
+  //                 Expanded(
+  //                   child: Column(
+  //                     crossAxisAlignment: CrossAxisAlignment.start,
+  //                     children: [
+  //                       Row(
+  //                         children: [
+  //                           Container(
+  //                             padding: EdgeInsets.symmetric(
+  //                                 horizontal:
+  //                                     SizeConfig.extraSmallHorizontalPadding,
+  //                                 vertical:
+  //                                     SizeConfig.extraSmallVerticalPadding),
+  //                             child: Text(
+  //                               "Direct Delivery",
+  //                               style: TextStyle(
+  //                                 fontSize: SizeConfig.smallTextSize,
+  //                                 fontWeight: FontWeight.w500,
+  //                                 color: statusIconColor,
+  //                               ),
+  //                             ),
+  //                           ),
+  //                           Icon(
+  //                             Icons.delivery_dining_outlined,
+  //                             color: statusIconColor,
+  //                             size: SizeConfig.extraLargeIconSize,
+  //                           ),
+  //                         ],
+  //                       ),
+  //                       isNullOrEmpty(modelDetail.undeliverreason)
+  //                           ? const SizedBox.shrink()
+  //                           : Text('Reason: ${modelDetail.undeliverreason}',
+  //                               style: TextStyle(
+  //                                 fontSize: SizeConfig.smallTextSize,
+  //                                 fontWeight: FontWeight.w800,
+  //                                 color: CommonColors.colorPrimary,
+  //                               )),
+  //                     ],
+  //                   ),
+  //                 ),
+  //               ],
+  //             ),
+  //           ],
+  //         ),
+
+  //         SizedBox(height: SizeConfig.smallVerticalSpacing),
+
+  //         Padding(
+  //           padding:
+  //               EdgeInsets.symmetric(horizontal: SizeConfig.horizontalPadding),
+  //           child: Column(
+  //             crossAxisAlignment: CrossAxisAlignment.start,
+  //             children: [
+  //               Text.rich(
+  //                 TextSpan(
+  //                   children: [
+  //                     TextSpan(
+  //                       text: modelDetail.consignmenttype == 'P'
+  //                           ? 'Consignor : '
+  //                           : 'Consignee : ',
+  //                       style: TextStyle(
+  //                         color: Colors.black,
+  //                         fontSize: SizeConfig.smallTextSize,
+  //                         fontWeight: FontWeight.normal,
+  //                       ),
+  //                     ),
+  //                     TextSpan(
+  //                       text: modelDetail.cngename ?? '',
+  //                       style: TextStyle(
+  //                         color: Colors.black,
+  //                         fontSize: SizeConfig.smallTextSize,
+  //                         fontWeight: FontWeight.w600,
+  //                       ),
+  //                     ),
+  //                   ],
+  //                 ),
+  //               ),
+
+  //               SizedBox(
+  //                 height: SizeConfig.smallVerticalSpacing,
+  //               ),
+
+  //               // Address Card
+  //               AddressCard(
+  //                   title: 'Address',
+  //                   address: modelDetail.cngeaddress ?? '',
+  //                   color: statusIconColor.withAlpha((0.1 * 255).toInt())),
+  //               // Consignment Details
+  //               Row(
+  //                 children: [
+  //                   Expanded(
+  //                     child: Column(
+  //                       crossAxisAlignment: CrossAxisAlignment.start,
+  //                       children: [
+  //                         Text(
+  //                           'Pcs',
+  //                           style: TextStyle(
+  //                             color: Colors.black,
+  //                             fontSize: SizeConfig.smallTextSize,
+  //                           ),
+  //                         ),
+  //                         const SizedBox(height: 4),
+  //                         Text(
+  //                           '${modelDetail.pcs}',
+  //                           style: TextStyle(
+  //                             fontWeight: FontWeight.w600,
+  //                             fontSize: SizeConfig.smallTextSize,
+  //                           ),
+  //                         ),
+  //                       ],
+  //                     ),
+  //                   ),
+  //                   Expanded(
+  //                     child: Column(
+  //                       crossAxisAlignment: CrossAxisAlignment.start,
+  //                       children: [
+  //                         Text(
+  //                           'Mobile No.',
+  //                           style: TextStyle(
+  //                             color: Colors.black,
+  //                             fontSize: SizeConfig.smallTextSize,
+  //                           ),
+  //                         ),
+  //                         SizedBox(
+  //                             height: SizeConfig.extraSmallVerticalSpacing),
+  //                         Row(
+  //                           children: [
+  //                             // Text(
+  //                             //   modelDetail.cngemobile ?? '—',
+  //                             //   style: TextStyle(
+  //                             //     fontWeight: FontWeight.w600,
+  //                             //     fontSize: SizeConfig.smallTextSize,
+  //                             //   ),
+  //                             // ),
+
+  //                             RichText(
+  //                               text: TextSpan(
+  //                                 style: const TextStyle(
+  //                                     color: Colors.black, fontSize: 18),
+  //                                 children: [
+  //                                   TextSpan(
+  //                                     text: '${modelDetail.cngemobile}',
+  //                                     style: TextStyle(
+  //                                         color: CommonColors.blue600,
+  //                                         decoration: TextDecoration.underline),
+  //                                     // Use url_launcher to launch the URL
+  //                                     recognizer: TapGestureRecognizer()
+  //                                       ..onTap = () async {
+  //                                         if (status == "Pending" ||
+  //                                             status == "Un-Picked") {
+  //                                           _makePhoneCall(
+  //                                               modelDetail.cngemobile);
+  //                                         } else {
+  //                                           failToast(
+  //                                               "consignment already ${status}.");
+  //                                         }
+  //                                       },
+  //                                   ),
+  //                                 ],
+  //                               ),
+  //                             ),
+
+  //                             // Visibility(
+  //                             //   visible:
+  //                             //       status == "Pending" || status == "Un-Picked",
+  //                             //   child: const SizedBox(
+  //                             //     width: 10,
+  //                             //   ),
+  //                             // ),
+  //                             // Visibility(
+  //                             //   visible:
+  //                             //       status == "Pending" || status == "Un-Picked",
+  //                             //   child: Container(
+  //                             //     decoration: BoxDecoration(
+  //                             //       color:
+  //                             //           status == "Pending" || status == "Un-Picked"
+  //                             //               ? CommonColors.colorPrimary
+  //                             //               : CommonColors.grey400,
+  //                             //       borderRadius: BorderRadius.circular(
+  //                             //           SizeConfig.extraLargeRadius),
+  //                             //     ),
+  //                             //     width: SizeConfig.extraLargeHorizontalPadding,
+  //                             //     height: SizeConfig.extraLargeVerticalPadding,
+  //                             //     child: Center(
+  //                             //       child: GestureDetector(
+  //                             //           onTap: () {
+  //                             //             if (status == 'Pending' ||
+  //                             //                 status == 'Un-Picked') {
+  //                             //               commonAlertDialog(
+  //                             //                   context,
+  //                             //                   "Make a phone call?",
+  //                             //                   "Are you sure you want to call ${modelDetail.cngemobile}?",
+  //                             //                   "",
+  //                             //                   Icon(Icons.phone_outlined,
+  //                             //                       size: SizeConfig
+  //                             //                           .extraSmallIconSize), () {
+  //                             //                 _makePhoneCall(
+  //                             //                     modelDetail.cngemobile);
+  //                             //               });
+  //                             //             }
+  //                             //           },
+  //                             //           child: Icon(
+  //                             //             Icons.call_outlined,
+  //                             //             color: CommonColors.White,
+  //                             //             size: SizeConfig.smallIconSize,
+  //                             //           )),
+  //                             //     ),
+  //                             //   ),
+  //                             // ),
+  //                           ],
+  //                         ),
+  //                       ],
+  //                     ),
+  //                   ),
+  //                 ],
+  //               ),
+
+  //               SizedBox(height: SizeConfig.smallVerticalSpacing),
+
+  //               // Action Buttons for Pending
+  //               if (modelDetail.directdelivery == 'Y' && widget.model.consignmenttype == 'P') ...[
+  //                 SizedBox(height: SizeConfig.smallVerticalSpacing),
+  //                 Container(
+  //                   padding: EdgeInsets.symmetric(
+  //                       horizontal: SizeConfig.horizontalPadding,
+  //                       vertical: SizeConfig.extraSmallVerticalPadding),
+  //                   decoration: BoxDecoration(
+  //                     borderRadius: BorderRadius.circular(15),
+  //                     color: CommonColors.white!,
+  //                   ),
+  //                   child: Row(
+  //                     children: [
+  //                       Expanded(
+  //                         child: Row(
+  //                           children: [
+  //                             Text(
+  //                               modelDetail.reached == 'Y'
+  //                                   ? modelDetail.reachedatdatetime.toString()
+  //                                   : 'Pending',
+  //                               style: TextStyle(
+  //                                 fontSize: SizeConfig.extraSmallTextSize,
+  //                                 fontWeight: FontWeight.w600,
+  //                                 color: CommonColors.colorPrimary2,
+  //                               ),
+  //                             ),
+  //                             if (modelDetail.reached != 'Y') ...[
+  //                               const ImageIcon(
+  //                                   AssetImage('assets/images/loading.png'))
+  //                             ]
+  //                           ],
+  //                         ),
+  //                       ),
+  //                       Visibility(
+  //                         visible: widget.model.reached == 'Y',
+  //                         child: Row(
+  //                           children: [
+  //                             Text(
+  //                               'Reached',
+  //                               style: TextStyle(
+  //                                 fontSize: SizeConfig.smallTextSize,
+  //                                 fontWeight: FontWeight.w600,
+  //                                 color: CommonColors.green600,
+  //                               ),
+  //                             ),
+  //                             Icon(
+  //                               Icons.check_circle,
+  //                               color: CommonColors.green600,
+  //                             ),
+  //                           ],
+  //                         ),
+  //                       ),
+  //                       Visibility(
+  //                         visible: widget.model.reached != 'Y',
+  //                         child: Expanded(
+  //                           child: ElevatedButton.icon(
+  //                             onPressed: () {
+  //                               updateDriverReached();
+  //                             },
+  //                             // icon: Icon(Icons.close, size: SizeConfig.mediumIconSize),
+  //                             icon: Icon(Icons.arrow_forward_ios_outlined),
+  //                             iconAlignment: IconAlignment.end,
+  //                             label: Text('Arrived At',
+  //                                 style: TextStyle(
+  //                                     fontSize: SizeConfig.extraSmallTextSize)),
+  //                             style: ElevatedButton.styleFrom(
+  //                               padding: EdgeInsets.symmetric(
+  //                                   horizontal:
+  //                                       SizeConfig.smallHorizontalPadding,
+  //                                   vertical: SizeConfig.smallVerticalPadding),
+  //                               backgroundColor: CommonColors.colorPrimary2,
+  //                               foregroundColor: CommonColors.White,
+  //                               shape: RoundedRectangleBorder(
+  //                                 borderRadius: BorderRadius.circular(15),
+  //                               ),
+  //                             ),
+  //                           ),
+  //                         ),
+  //                       ),
+  //                     ],
+  //                   ),
+  //                 ),
+  //                 SizedBox(height: SizeConfig.smallVerticalSpacing),
+  //                 Container(
+  //                   padding: EdgeInsets.symmetric(
+  //                       horizontal: SizeConfig.horizontalPadding,
+  //                       vertical: SizeConfig.extraSmallVerticalPadding),
+  //                   decoration: BoxDecoration(
+  //                     borderRadius: BorderRadius.circular(15),
+  //                     color: CommonColors.white!,
+  //                   ),
+  //                   child: Row(
+  //                     children: [
+  //                       Expanded(
+  //                         child: Row(
+  //                           children: [
+  //                             Text(
+  //                               isNullOrEmpty(modelDetail.pickupstatusupdateon
+  //                                       .toString())
+  //                                   ? 'Pending'
+  //                                   : widget.model.pickupstatusupdateon
+  //                                       .toString(),
+  //                               style: TextStyle(
+  //                                 fontSize: SizeConfig.extraSmallTextSize,
+  //                                 fontWeight: FontWeight.w600,
+  //                                 color: CommonColors.colorPrimary2,
+  //                               ),
+  //                             ),
+  //                             if (isNullOrEmpty(modelDetail.pickupstatusupdateon
+  //                                 .toString())) ...[
+  //                               const ImageIcon(
+  //                                   AssetImage('assets/images/loading.png'))
+  //                             ]
+  //                           ],
+  //                         ),
+  //                       ),
+  //                       if (modelDetail.consignmenttype == "P" &&
+  //                           (modelDetail.pickupstatus == "P")) ...[
+  //                         Expanded(
+  //                           child: Column(
+                  
+  //                             crossAxisAlignment: CrossAxisAlignment.stretch,
+  //                             children: [
+  //                               ElevatedButton.icon(
+  //                                 onPressed: () {
+  //                                   LmdMenuModel? targetMenu;
+  //                                   print(MenuTags.PICKUP.name.toString());
+  //                                   try {
+  //                                     targetMenu = widget.menuList.firstWhere(
+  //                                         (element) =>
+  //                                             element.tag?.toString() ==
+  //                                             MenuTags.PICKUP.name
+  //                                                 .toString());
+  //                                     {
+  //                                       {
+  //                                         menuCode =
+  //                                             targetMenu.menuCode.toString();
+  //                                       }
+  //                                     }
+  //                                     {}
+  //                                   } catch (e) {
+  //                                     targetMenu = null;
+  //                                   }
+                                
+  //                                   String fileName =
+  //                                       targetMenu?.fileName?.toLowerCase() ??
+  //                                           'pickup';
+                                
+  //                                   if (fileName == 'OtexPickupScreen' ||
+  //                                       fileName == 'otexpickupscreen') {
+  //                                     if (widget.model.reached == 'N') {
+  //                                       failToast("Not reached");
+  //                                       return;
+  //                                     }
+  //                                     Get.to(
+  //                                       OtexPickupScreen(
+  //                                         transactionId: isNullOrEmpty(widget
+  //                                                 .model.transactionid
+  //                                                 .toString())
+  //                                             ? '0'
+  //                                             : widget.model.transactionid
+  //                                                 .toString(),
+  //                                         grno: widget.model.grno.toString(),
+  //                                         orderid: isNullOrEmpty(widget
+  //                                                 .model.orderid
+  //                                                 .toString())
+  //                                             ? '0'
+  //                                             : widget.model.orderid
+  //                                                 .toString(),
+  //                                         jobid: isNullOrEmpty(widget
+  //                                                 .model.jobid
+  //                                                 .toString())
+  //                                             ? '0'
+  //                                             : widget.model.jobid.toString(),
+  //                                       ),
+  //                                     )?.then((_) {
+  //                                       widget.onRefresh();
+  //                                     });
+  //                                   } else if (fileName == 'Pickup' ||
+  //                                       fileName == 'pickup') {
+  //                                     if (widget.model.reached == 'N') {
+  //                                       failToast("Not reached");
+  //                                       return;
+  //                                     }
+  //                                     Get.to(Pickup(details: widget.model))
+  //                                         ?.then((_) {
+  //                                       widget.onRefresh();
+  //                                     });
+  //                                   } else {
+  //                                     failToast(
+  //                                         "Screen $fileName not mapped.");
+  //                                   }
+  //                                 },
+  //                                 // icon: Icon(Icons.close, size: SizeConfig.mediumIconSize),
+  //                                 label: Text('Pickup',
+  //                                     style: TextStyle(
+  //                                         color: CommonColors.colorPrimary2,
+  //                                         fontSize:
+  //                                             SizeConfig.extraSmallTextSize)),
+  //                                 style: ElevatedButton.styleFrom(
+  //                                   padding: EdgeInsets.symmetric(
+  //                                       horizontal:
+  //                                           SizeConfig.horizontalPadding,
+  //                                       vertical: SizeConfig
+  //                                           .extraSmallVerticalPadding),
+  //                                   backgroundColor: CommonColors.white,
+  //                                   foregroundColor: CommonColors.White,
+  //                                   shape: RoundedRectangleBorder(
+  //                                     borderRadius: BorderRadius.circular(15),
+  //                                   ),
+  //                                   side: BorderSide(
+  //                                     color: CommonColors
+  //                                         .colorPrimary2, // Border color
+  //                                     width: 3.0, // Border thickness
+  //                                   ),
+  //                                 ),
+  //                               ),
+  //                               SizedBox(
+  //                                 width: SizeConfig.extraSmallHorizontalSpacing,
+  //                               ),
+  //                               ElevatedButton.icon(
+  //                                 onPressed: () {
+  //                                   LmdMenuModel? targetMenu;
+  //                                   try {
+  //                                     targetMenu = widget.menuList.firstWhere(
+  //                                         (element) =>
+  //                                             element.tag?.toString() ==
+  //                                             'rejectpickup');
+  //                                     {
+  //                                       {
+  //                                         menuCode =
+  //                                             targetMenu.menuCode.toString();
+  //                                       }
+  //                                     }
+  //                                   } catch (e) {
+  //                                     targetMenu = null;
+  //                                   }
+                                
+  //                                   String fileName = targetMenu?.fileName ??
+  //                                       'RejectPickup';
+                                
+  //                                   if (fileName == 'RejectPickup') {
+  //                                      if (widget.model.reached == 'N') {
+  //                                       failToast("Not reached");
+  //                                       return;
+  //                                     }
+  //                                     Get.to(RejectPickup(
+  //                                             details: widget.model))
+  //                                         ?.then((_) {
+  //                                       widget.onRefresh();
+  //                                     });
+  //                                   } else {
+  //                                     failToast(
+  //                                         "Screen $fileName not mapped.");
+  //                                   }
+  //                                 },
+  //                                 //  icon: Icon(Icons.close, size: SizeConfig.mediumIconSize),
+  //                                 label: Text('Reject',
+  //                                     style: TextStyle(
+  //                                       color: CommonColors.dangerColor,
+  //                                       fontSize:
+  //                                           SizeConfig.extraSmallTextSize,
+  //                                     )),
+  //                                 style: ElevatedButton.styleFrom(
+  //                                   padding: EdgeInsets.symmetric(
+  //                                       // vertical:
+  //                                       //     SizeConfig.extraSmallVerticalSpacing,
+  //                                       horizontal: SizeConfig
+  //                                           .extraSmallHorizontalSpacing),
+  //                                   backgroundColor: CommonColors.white,
+  //                                   foregroundColor: CommonColors.White,
+  //                                   shape: RoundedRectangleBorder(
+  //                                     borderRadius: BorderRadius.circular(15),
+  //                                   ),
+  //                                   side: BorderSide(
+  //                                     color: CommonColors
+  //                                         .red600!, // Border color
+  //                                     width: 3.0, // Border thickness
+  //                                   ),
+  //                                 ),
+  //                               ),
+  //                             ],
+  //                           ),
+  //                         ),
+  //                       ],
+  //                       // Visibility(
+  //                       //   visible:
+  //                       if (modelDetail.consignmenttype == "P" &&
+  //                           (modelDetail.pickupstatus == "D")) ...[
+  //                         // child:
+  //                         Row(
+  //                           children: [
+  //                             Text(
+  //                               'Picked',
+  //                               style: TextStyle(
+  //                                 fontSize: SizeConfig.smallTextSize,
+  //                                 fontWeight: FontWeight.w600,
+  //                                 color: CommonColors.green600,
+  //                               ),
+  //                             ),
+  //                             Icon(
+  //                               Icons.check_circle,
+  //                               color: CommonColors.green600,
+  //                             ),
+  //                             // SizedBox(width: SizeConfig.smallHorizontalPadding),
+  //                           ],
+  //                         ),
+  //                       ]
+  //                       // ),
+  //                     ],
+  //                   ),
+  //                 ),
+  //                 // SizedBox(height: SizeConfig.smallVerticalSpacing),
+  //                 SizedBox(height: SizeConfig.smallVerticalSpacing),
+  //                 Container(
+  //                   padding: EdgeInsets.symmetric(
+  //                       horizontal: SizeConfig.horizontalPadding,
+  //                       vertical: SizeConfig.extraSmallVerticalPadding),
+  //                   decoration: BoxDecoration(
+  //                     borderRadius: BorderRadius.circular(14),
+  //                     color: CommonColors.white!,
+  //                   ),
+  //                   child: Row(
+  //                     children: [
+  //                       Expanded(
+  //                         child: Row(
+  //                           children: [
+  //                             Text(
+  //                               modelDetail.pickupdeparted == 'Y'
+  //                                   ? modelDetail.pickupdeparteddattime ?? ''
+  //                                   : 'Pending',
+  //                               style: TextStyle(
+  //                                 fontSize: SizeConfig.extraSmallTextSize,
+  //                                 fontWeight: FontWeight.w600,
+  //                                 color: CommonColors.colorPrimary2,
+  //                               ),
+  //                             ),
+  //                             if (modelDetail.pickupdeparted != 'Y') ...[
+  //                               const ImageIcon(
+  //                                   AssetImage('assets/images/loading.png'))
+  //                             ],
+  //                           ],
+  //                         ),
+  //                       ),
+  //                       Visibility(
+  //                         visible: widget.model.pickupdeparted == 'Y',
+  //                         child: Row(
+  //                           children: [
+  //                             Text(
+  //                               'Pickup Departed',
+  //                               style: TextStyle(
+  //                                 fontSize: SizeConfig.smallTextSize,
+  //                                 fontWeight: FontWeight.w600,
+  //                                 color: CommonColors.green600,
+  //                               ),
+  //                             ),
+  //                             Icon(
+  //                               Icons.check_circle,
+  //                               color: CommonColors.green600,
+  //                             ),
+  //                           ],
+  //                         ),
+  //                       ),
+  //                       Visibility(
+  //                         visible: widget.model.pickupdeparted != 'Y',
+  //                         child: Expanded(
+  //                           child: ElevatedButton.icon(
+  //                             icon: Icon(Icons.arrow_forward_ios_outlined),
+  //                             iconAlignment: IconAlignment.end,
+  //                             onPressed: () {
+  //                               if (modelDetail.consignmenttype == "P" &&
+  //                                   modelDetail.pickupstatus == "P") {
+  //                                 failToast(
+  //                                     "Please Pick up the consignment first");
+  //                                 return;
+  //                               }
+  //                               updatePickupDepartedPosition();
+  //                             },
+  //                             // icon: Icon(Icons.close, size: SizeConfig.mediumIconSize),
+  //                             label: Text('Pickup Departed',
+  //                                 style: TextStyle(
+  //                                     fontSize: SizeConfig.extraSmallTextSize)),
+  //                             style: ElevatedButton.styleFrom(
+  //                               padding: EdgeInsets.symmetric(
+  //                                   horizontal: SizeConfig.horizontalPadding,
+  //                                   vertical:
+  //                                       SizeConfig.extraSmallVerticalPadding),
+  //                               backgroundColor: CommonColors.colorPrimary2,
+  //                               foregroundColor: CommonColors.White,
+  //                               shape: RoundedRectangleBorder(
+  //                                 borderRadius: BorderRadius.circular(15),
+  //                               ),
+  //                             ),
+  //                           ),
+  //                         ),
+  //                       ),
+  //                     ],
+  //                   ),
+  //                 ),
+  //                 SizedBox(height: SizeConfig.smallVerticalSpacing),
+  //               ]else if(modelDetail.directdelivery == 'Y' &&  widget.model.consignmenttype == 'D')...[
+  //                 SizedBox(height: SizeConfig.smallVerticalSpacing),
+  //                 Container(
+  //                         padding: EdgeInsets.symmetric(
+  //                             horizontal: SizeConfig.horizontalPadding,
+  //                             vertical: SizeConfig.extraSmallVerticalPadding),
+  //                         decoration: BoxDecoration(
+  //                           borderRadius: BorderRadius.circular(14),
+  //                           color: CommonColors.white!,
+  //                         ),
+  //                         child: Row(
+  //                           children: [
+  //                             Expanded(
+  //                               child: Row(
+  //                                 children: [
+  //                                   Text(
+  //                                     modelDetail.reachedAtDlvPoint == 'Y'
+  //                                         ? modelDetail.reachedAtDlvPointDt.toString()
+  //                                         : 'Pending',
+  //                                     style: TextStyle(
+  //                                       fontSize: SizeConfig.extraSmallTextSize,
+  //                                       fontWeight: FontWeight.w600,
+  //                                       color: CommonColors.colorPrimary2,
+  //                                     ),
+  //                                   ),
+  //                                   if (modelDetail.reachedAtDlvPoint != 'Y') ...[
+  //                                     const ImageIcon(
+  //                                         AssetImage('assets/images/loading.png'))
+  //                                   ],
+  //                                 ],
+  //                               ),
+  //                             ),
+  //                             Visibility(
+  //                               visible: widget.model.reachedAtDlvPoint == 'Y',
+  //                               child: Row(
+  //                                 children: [
+  //                                   Text(
+  //                                     'Reached Delivery Point',
+  //                                     style: TextStyle(
+  //                                       fontSize: SizeConfig.smallTextSize,
+  //                                       fontWeight: FontWeight.w600,
+  //                                       color: CommonColors.green600,
+  //                                     ),
+  //                                   ),
+  //                                   Icon(
+  //                                     Icons.check_circle,
+  //                                     color: CommonColors.green600,
+  //                                   ),
+  //                                 ],
+  //                               ),
+  //                             ),
+  //                             Visibility(
+  //                               visible: widget.model.reachedAtDlvPoint != 'Y',
+  //                               child: Expanded(
+  //                                 child: ElevatedButton.icon(
+  //                                   icon: Icon(Icons.arrow_forward_ios_outlined),
+  //                                   iconAlignment: IconAlignment.end,
+  //                                   onPressed: () {
+  //                                     // if (modelDetail.consignmenttype == "P" &&
+  //                                     //     modelDetail.pickupstatus == "P") {
+  //                                     //   failToast(
+  //                                     //       "Please Pick up the consignment first");
+  //                                     //   return;
+  //                                     // } else if (modelDetail.pickupdeparted != 'Y') {
+  //                                     //   failToast(
+  //                                     //       "Please depart from pickup point first");
+  //                                     //   return;
+  //                                     // }
+  //                                     updateDriverReachedDlvLocation();
+  //                                   },
+  //                                   // icon: Icon(Icons.close, size: SizeConfig.mediumIconSize),
+  //                                   // label: Text('Arrive At Destination',
+  //                                   label: Text('Arrive At Delivery',
+  //                                       style: TextStyle(
+  //                                           fontSize: SizeConfig.extraSmallTextSize)),
+  //                                   style: ElevatedButton.styleFrom(
+  //                                     padding: EdgeInsets.symmetric(
+  //                                         horizontal:
+  //                                             SizeConfig.extraSmallHorizontalPadding,
+  //                                         vertical:
+  //                                             SizeConfig.extraSmallVerticalPadding),
+  //                                     backgroundColor: CommonColors.colorPrimary2,
+  //                                     foregroundColor: CommonColors.White,
+  //                                     shape: RoundedRectangleBorder(
+  //                                       borderRadius: BorderRadius.circular(14),
+  //                                     ),
+  //                                   ),
+  //                                 ),
+  //                               ),
+  //                             ),
+  //                           ],
+  //                         ),
+  //                       ),
+  //                 SizedBox(height: SizeConfig.smallVerticalSpacing),
+  //                 Container(
+  //                         padding: EdgeInsets.symmetric(
+  //                             horizontal: SizeConfig.horizontalPadding,
+  //                             vertical: SizeConfig.extraSmallVerticalPadding),
+  //                         decoration: BoxDecoration(
+  //                           borderRadius: BorderRadius.circular(15),
+  //                           color: CommonColors.white!,
+  //                         ),
+  //                         child: Row(
+  //                           children: [
+  //                             Expanded(
+  //                               child: Row(
+  //                                 children: [
+  //                                   Text(
+  //                                     isNullOrEmpty(widget
+  //                                             .model.deliverystatusupdateon
+  //                                             .toString())
+  //                                         ? 'Pending'
+  //                                         : widget.model.deliverystatusupdateon
+  //                                             .toString(),
+  //                                     style: TextStyle(
+  //                                       fontSize: SizeConfig.extraSmallTextSize,
+  //                                       fontWeight: FontWeight.w600,
+  //                                       color: CommonColors.colorPrimary2,
+  //                                     ),
+  //                                   ),
+  //                                   if (widget.model.deliverystatus == 'P') ...[
+  //                                     const ImageIcon(
+  //                                         AssetImage('assets/images/loading.png'))
+  //                                   ]
+  //                                 ],
+  //                               ),
+  //                             ),
+  //                             Visibility(
+  //                               visible: widget.model.deliverystatus == 'P',
+  //                               child: Expanded(
+  //                                 child: Column(
+  //                                   crossAxisAlignment: CrossAxisAlignment.stretch,
+  //                                   children: [
+  //                                     ElevatedButton.icon(
+  //                                       onPressed: () {
+  //                                         LmdMenuModel? targetMenu;
+  //                                         try {
+  //                                           targetMenu = widget.menuList.firstWhere(
+  //                                               (element) =>
+  //                                                   element.tag?.toString() ==
+  //                                                   MenuTags.DELIVERY.name
+  //                                                       .toString());
+  //                                           {
+  //                                             {
+  //                                               menuCode =
+  //                                                   targetMenu.menuCode.toString();
+  //                                             }
+  //                                           }
+  //                                         } catch (e) {
+  //                                           targetMenu = null;
+  //                                         }
+                                      
+  //                                         String fileName =
+  //                                             targetMenu?.fileName?.toLowerCase() ??
+  //                                                 'PodEntry';
+                                      
+  //                                         if (fileName == 'PodEntry' ||
+  //                                             fileName == 'podentry') {
+  //                                          if (modelDetail
+  //                                                   .reachedAtDlvPoint !=
+  //                                               'Y') {
+  //                                             failToast(
+  //                                                 'Not reached delivery point');
+  //                                             return;
+  //                                           }
+  //                                           Get.to(PodEntry(
+  //                                                   deliveryDetailModel:
+  //                                                       modelDetail))
+  //                                               ?.then((_) {
+  //                                             widget.onRefresh();
+  //                                           });
+  //                                         } else {
+  //                                           failToast(
+  //                                               "Screen $fileName not mapped.");
+  //                                         }
+  //                                       },
+  //                                       // icon: Icon(Icons.close, size: SizeConfig.mediumIconSize),
+  //                                       label: Text('Deliver',
+  //                                           style: TextStyle(
+  //                                               color: CommonColors.successColor,
+  //                                               fontSize:
+  //                                                   SizeConfig.extraSmallTextSize)),
+  //                                       style: ElevatedButton.styleFrom(
+  //                                         padding: EdgeInsets.symmetric(
+  //                                             horizontal:
+  //                                                 SizeConfig.horizontalPadding,
+  //                                             vertical: SizeConfig
+  //                                                 .extraSmallVerticalPadding),
+  //                                         backgroundColor: CommonColors.white,
+  //                                         foregroundColor: CommonColors.White,
+  //                                         shape: RoundedRectangleBorder(
+  //                                           borderRadius: BorderRadius.circular(14),
+  //                                         ),
+  //                                         side: BorderSide(
+  //                                           color: CommonColors
+  //                                               .successColor!, // Border color
+  //                                           width: 3.0, // Border thickness
+  //                                         ),
+  //                                       ),
+  //                                     ),
+  //                                     SizedBox(
+  //                                       width: SizeConfig.horizontalPadding,
+  //                                     ),
+  //                                     ElevatedButton.icon(
+  //                                       onPressed: () {
+  //                                         LmdMenuModel? targetMenu;
+  //                                         try {
+  //                                           targetMenu = widget.menuList.firstWhere(
+  //                                               (element) =>
+  //                                                   element.tag?.toString() ==
+  //                                                   MenuTags.UNDELIVERY.name
+  //                                                       .toString());
+  //                                           {
+  //                                             menuCode =
+  //                                                 targetMenu.menuCode.toString();
+  //                                           }
+  //                                         } catch (e) {
+  //                                           targetMenu = null;
+  //                                         }
+                                      
+  //                                         String fileName =
+  //                                             targetMenu?.fileName?.toLowerCase() ??
+  //                                                 'UnDelivery';
+                                      
+  //                                         if (fileName == 'UnDelivery' ||
+  //                                             fileName == 'undelivery') {
+  //                                            if (modelDetail
+  //                                                   .reachedAtDlvPoint !=
+  //                                               'Y') {
+  //                                             failToast(
+  //                                                 'Not reached delivery point');
+  //                                             return;
+  //                                           }
+  //                                           Get.to(UnDelivery(
+  //                                                   deliveryDetailModel:
+  //                                                       modelDetail))
+  //                                               ?.then((_) {
+  //                                             widget.onRefresh();
+  //                                           });
+  //                                         } else {
+  //                                           failToast(
+  //                                               "Screen $fileName not mapped.");
+  //                                         }
+  //                                       },
+  //                                       // icon: Icon(Icons.close, size: SizeConfig.mediumIconSize),
+  //                                       label: Text('Undeliver',
+  //                                           style: TextStyle(
+  //                                               color: CommonColors.red600,
+  //                                               fontSize:
+  //                                                   SizeConfig.extraSmallTextSize)),
+  //                                       style: ElevatedButton.styleFrom(
+  //                                         padding: EdgeInsets.symmetric(
+  //                                             horizontal:
+  //                                                 SizeConfig.smallHorizontalPadding,
+  //                                             vertical: SizeConfig
+  //                                                 .extraSmallVerticalPadding),
+  //                                         backgroundColor: CommonColors.white,
+  //                                         foregroundColor: CommonColors.White,
+  //                                         shape: RoundedRectangleBorder(
+  //                                           borderRadius: BorderRadius.circular(14),
+  //                                         ),
+  //                                         side: BorderSide(
+  //                                           color: CommonColors
+  //                                               .red600!, // Border color
+  //                                           width: 3.0, // Border thickness
+  //                                         ),
+  //                                       ),
+  //                                     ),
+  //                                   ],
+  //                                 ),
+  //                               ),
+  //                             ),
+  //                             Visibility(
+  //                               visible: (modelDetail.deliverystatus != "P"),
+  //                               child: Row(
+  //                                 children: [
+  //                                   Text(
+  //                                     modelDetail.deliverystatus == 'D'
+  //                                         ? 'Delivered'
+  //                                         : 'Undelivered',
+  //                                     style: TextStyle(
+  //                                       fontSize: SizeConfig.mediumTextSize,
+  //                                       fontWeight: FontWeight.w600,
+  //                                       color: CommonColors.green600,
+  //                                     ),
+  //                                   ),
+  //                                   Icon(
+  //                                     Icons.check_circle,
+  //                                     color: CommonColors.green600,
+  //                                   ),
+  //                                   SizedBox(
+  //                                       width: SizeConfig.smallHorizontalPadding),
+  //                                 ],
+  //                               ),
+  //                             ),
+  //                           ],
+  //                         ),
+  //                       ),
+  //                 SizedBox(height: SizeConfig.smallVerticalSpacing),
+  //               ],
+                
+  //             ],
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
+
+
+
+  
+
 }
