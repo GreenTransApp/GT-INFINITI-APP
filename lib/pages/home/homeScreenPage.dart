@@ -24,6 +24,7 @@ import 'package:gtlmd/navigateRoutes/Routes.dart';
 import 'package:gtlmd/navigateRoutes/RoutesName.dart';
 import 'package:gtlmd/pages/attendance/attendanceScreen.dart';
 import 'package:gtlmd/pages/attendance/models/attendanceModel.dart';
+import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/TripExpense/tripExpenseList.dart';
 import 'package:gtlmd/pages/dashboard/userDashboard/userDashboardPage.dart';
 import 'package:gtlmd/pages/home/Model/allotedRouteModel.dart';
 import 'package:gtlmd/pages/home/Model/moduleModel.dart';
@@ -81,17 +82,19 @@ class _HomeScreen extends State<HomeScreen>
   final locationService = LocationService();
   // final authService = AuthenticationService();
   bool showLocationWarning = false;
-  int _selectedIndex = 0;
+  int _selectedIndex = 3;
   GlobalKey<AllocatedRouteWidgetState> allotedRouteKey = GlobalKey();
   GlobalKey<DrsselectionBottomSheetState> drsSelectionKey = GlobalKey();
   GlobalKey<RunningTripsState> runningTripsKey = GlobalKey();
   GlobalKey<MidMileTripListState> midMileTripsKey = GlobalKey();
+  GlobalKey<TripExpensListPageState> tripExpenseListKey = GlobalKey();
   final List<StreamSubscription> _subscriptions = [];
   final BaseRepository _baseRepo = BaseRepository();
   NotificationCountModel countModel = NotificationCountModel();
   String deviceId = "";
   static const String portalUrl = "https://gtjinni.com";
   String JINNI_URL = "";
+  bool ENABLE_TRIPEXPENSE = true;
 
   @override
   void initState() {
@@ -123,6 +126,12 @@ class _HomeScreen extends State<HomeScreen>
         refreshScreen();
       }
     });
+  ///midmile  open for  OTEX and OTEX Testing companyid only
+      if( savedUser.companyid.toString() == "11223345" ||  savedUser.companyid.toString() == "99883345"){
+        ENABLE_TRIPEXPENSE = false;
+      } else{
+        ENABLE_TRIPEXPENSE = true;
+      }
     // Bluetooth().scan();
   }
 
@@ -1320,177 +1329,113 @@ class _HomeScreen extends State<HomeScreen>
             ],
           ),
           // extendBody: true,
-          bottomNavigationBar:
-              //  NavigationBar(
-              //   selectedIndex: _selectedIndex,
-              //   onDestinationSelected: (value) {
-              //     setState(() {
-              //       _selectedIndex = value;
-              //       // _pageController.jumpToPage(value);
-              //       debugPrint("value $value");
-              //       if (value == 0) {
-              //         allotedRouteKey.currentState?.onRefresh();
-              //       } else if (value == 1) {
-              //         drsSelectionKey.currentState?.refreshScreen();
-              //       } else if (value == 2) {
-              //         runningTripsKey.currentState?.onRefresh();
-              //       } else if (value == 3) {
-              //         midMileTripsKey.currentState?.onRefresh();
-              //       }
-              //     });
-              //   },
-              //   labelTextStyle: WidgetStatePropertyAll(
-              //       TextStyle(fontSize: SizeConfig.smallTextSize)),
-              //   indicatorColor: CommonColors.colorPrimary!
-              //       .withAlpha((0.15 * 255).toInt()), // light background
-              //   destinations: [
-              //     NavigationDestination(
-              //       icon: Icon(Icons.route, size: SizeConfig.extraLargeIconSize),
-              //       selectedIcon: Icon(
-              //         Icons.route,
-              //         size: SizeConfig.extraLargeIconSize,
-              //         color: CommonColors.colorPrimary,
-              //       ),
-              //       label: "ROUTES",
-              //     ),
-              //     NavigationDestination(
-              //       icon: Icon(Symbols.add_road_rounded,
-              //           size: SizeConfig.extraLargeIconSize),
-              //       selectedIcon: Icon(
-              //         Symbols.add_road_rounded,
-              //         size: SizeConfig.extraLargeIconSize,
-              //         color: CommonColors.colorPrimary,
-              //       ),
-              //       label: "CREATE TRIP",
-              //     ),
-              //     NavigationDestination(
-              //       icon: Icon(Symbols.local_shipping,
-              //           size: SizeConfig.extraLargeIconSize),
-              //       selectedIcon: Icon(
-              //         Symbols.local_shipping,
-              //         size: SizeConfig.extraLargeIconSize,
-              //         color: CommonColors.colorPrimary,
-              //       ),
-              //       label: "TRIPS",
-              //     ),
-              //     NavigationDestination(
-              //       icon: Icon(Symbols.alt_route_rounded,
-              //           size: SizeConfig.extraLargeIconSize),
-              //       selectedIcon: Icon(
-              //         Symbols.alt_route_rounded,
-              //         size: SizeConfig.extraLargeIconSize,
-              //         color: CommonColors.colorPrimary,
-              //       ),
-              //       label: "MMT",
-              //     ),
-              //   ],
-              // ),
+          // bottomNavigationBar:
+           
+          //     ClipRRect(
+          //   borderRadius: BorderRadius.circular(30.0),
+          //   child: BottomAppBar(
+          //     color: CommonColors.colorPrimary2,
+          //     shape: const CircularNotchedRectangle(),
+          //     // shape: const InvertedCircularNotchedRectangle(),
+          //     notchMargin: 10,
+          //     elevation: 10,
+          //     child: SizedBox(
+          //       height: 65,
+          //       child: Row(
+          //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //         children: [
+          //           _navItem(
+          //             // image: 'assets/images/routes.svg',
+          //             image: 'assets/images/routes_icon.png',
+          //             label: "Routes",
+          //             index: 0,
+          //           ),
+          //           _navItem(
+          //             image: 'assets/images/create_trip_icon.png',
+          //             // label: "Create Trip",
+          //             // label: "${"Create Trip".split(' ').join('\n')}",
+          //             label: "${"CreateTrip".split(' ').join('\n')}",
+          //             index: 1,
+          //           ),
+          //           FloatingActionButton(
+          //             elevation: 2,
 
-              ClipRRect(
-            borderRadius: BorderRadius.circular(30.0),
-            child: BottomAppBar(
-              color: CommonColors.colorPrimary2,
-              shape: const CircularNotchedRectangle(),
-              // shape: const InvertedCircularNotchedRectangle(),
-              notchMargin: 10,
-              elevation: 10,
-              child: SizedBox(
-                height: 65,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _navItem(
-                      // image: 'assets/images/routes.svg',
-                      image: 'assets/images/routes_icon.png',
-                      label: "Routes",
-                      index: 0,
-                    ),
-                    _navItem(
-                      image: 'assets/images/create_trip_icon.png',
-                      // label: "Create Trip",
-                      // label: "${"Create Trip".split(' ').join('\n')}",
-                      label: "${"CreateTrip".split(' ').join('\n')}",
-                      index: 1,
-                    ),
-                    FloatingActionButton(
-                      elevation: 2,
+          //             shape: const CircleBorder(),
 
-                      shape: const CircleBorder(),
+          //             backgroundColor: Colors.transparent,
+          //             highlightElevation: 10.0,
+          //             child: Transform.scale(
+          //               scale: 1.2,
+          //               child: Image.asset(
+          //                 'assets/images/jinni_icon.png',
+          //                 fit: BoxFit.cover,
+          //               ),
+          //             ),
+          //             // Container(
+          //             //   decoration: const BoxDecoration(
+          //             //     shape: BoxShape.circle,
+          //             //     // color:Color.fromARGB(255, 246, 87, 1)
+          //             //     color:Color.fromARGB(255, 254, 89, 1)
+          //             //   ),
+          //             //   child: ClipOval(
+          //             //     child: Image.asset(
+          //             //       'assets/images/jinni_icon.png',
+          //             //       fit: BoxFit.cover,
+          //             //       // width: 50,
+          //             //       // height: 50,
+          //             //     ),
+          //             //   ),
+          //             // ),
+          //             onPressed: () async {
+          //               // center button action
+          //               deviceId = await getDeviceId();
+          //               if (isNullOrEmpty(deviceId)) {
+          //                 // failToast("Unable to get Device ID");
+          //                 JINNI_URL = portalUrl;
+          //               } else {
+          //                 JINNI_URL =
+          //                     "$portalUrl/loginbysessionid?companyid=${savedUser.companyid}&sessionid=${savedUser.sessionid}&id=$deviceId &routename=chat&theme=dark";
+          //               }
 
-                      backgroundColor: Colors.transparent,
-                      highlightElevation: 10.0,
-                      child: Transform.scale(
-                        scale: 1.2,
-                        child: Image.asset(
-                          'assets/images/jinni_icon.png',
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                      // Container(
-                      //   decoration: const BoxDecoration(
-                      //     shape: BoxShape.circle,
-                      //     // color:Color.fromARGB(255, 246, 87, 1)
-                      //     color:Color.fromARGB(255, 254, 89, 1)
-                      //   ),
-                      //   child: ClipOval(
-                      //     child: Image.asset(
-                      //       'assets/images/jinni_icon.png',
-                      //       fit: BoxFit.cover,
-                      //       // width: 50,
-                      //       // height: 50,
-                      //     ),
-                      //   ),
-                      // ),
-                      onPressed: () async {
-                        // center button action
-                        deviceId = await getDeviceId();
-                        if (isNullOrEmpty(deviceId)) {
-                          // failToast("Unable to get Device ID");
-                          JINNI_URL = portalUrl;
-                        } else {
-                          JINNI_URL =
-                              "$portalUrl/loginbysessionid?companyid=${savedUser.companyid}&sessionid=${savedUser.sessionid}&id=$deviceId &routename=chat&theme=dark";
-                        }
-
-                        // url = "https://gtjinni.com/";
-                        if (JINNI_URL != null && JINNI_URL.isNotEmpty) {
-                          try {
-                            await launchUrl(
-                              Uri.parse(JINNI_URL),
-                              mode: LaunchMode.externalApplication,
-                            );
-                          } catch (_) {
-                            if (context.mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'Could not launch URL',
-                                  ),
-                                ),
-                              );
-                            }
-                          }
-                        }
-                      },
-                    ),
-                    _navItem(
-                      // image: 'assets/images/trip.svg',
-                      image: 'assets/images/trips_icon.png',
-                      label: "Trips",
-                      index: 2,
-                    ),
-                    _navItem(
-                      // image: 'assets/images/mmt.svg',
-                      image: 'assets/images/mmt_icon.png',
-                      label: "MMT",
-                      index: 3,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          // floatingActionButtonLocation:
+          //               // url = "https://gtjinni.com/";
+          //               if (JINNI_URL != null && JINNI_URL.isNotEmpty) {
+          //                 try {
+          //                   await launchUrl(
+          //                     Uri.parse(JINNI_URL),
+          //                     mode: LaunchMode.externalApplication,
+          //                   );
+          //                 } catch (_) {
+          //                   if (context.mounted) {
+          //                     ScaffoldMessenger.of(context).showSnackBar(
+          //                       const SnackBar(
+          //                         content: Text(
+          //                           'Could not launch URL',
+          //                         ),
+          //                       ),
+          //                     );
+          //                   }
+          //                 }
+          //               }
+          //             },
+          //           ),
+          //           _navItem(
+          //             // image: 'assets/images/trip.svg',
+          //             image: 'assets/images/trips_icon.png',
+          //             label: "Trips",
+          //             index: 2,
+          //           ),
+          //           _navItem(
+          //             // image: 'assets/images/mmt.svg',
+          //             image: 'assets/images/mmt_icon.png',
+          //             label: "MMT",
+          //             index: 3,
+          //           ),
+          //         ],
+          //       ),
+          //     ),
+          //   ),
+          // ),
+          // // floatingActionButtonLocation:
           //     FloatingActionButtonLocation.centerDocked,
           // floatingActionButton: FloatingActionButton(
           //   elevation: 2,
@@ -1611,101 +1556,131 @@ class _HomeScreen extends State<HomeScreen>
           //       ),
           //     )),
 
-          body: Container(
-            color: CommonColors.blueGrey?.withOpacity(0.1),
-            child: IndexedStack(
-              index: _selectedIndex,
-              children: [
-                Column(
-                  children: [
-                    attendanceInfo(),
-                    const SizedBox(height: 16),
-                    Visibility(
-                      visible: ENV.isDebugging,
-                      child: GestureDetector(
-                        onTap: () async {
-                          Get.to(const OsmMapScreen());
-                        },
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: isSmallDevice ? 8 : 16,
-                              vertical: isSmallDevice ? 8 : 12),
-                          margin: EdgeInsets.only(
-                              top: 16,
-                              bottom: 4,
-                              left: isSmallDevice ? 8 : 16,
-                              right: isSmallDevice ? 8 : 16),
-                          decoration: BoxDecoration(
-                            color: CommonColors.colorPrimary,
-                            borderRadius: BorderRadius.circular(12),
-                            boxShadow: const [
-                              BoxShadow(
-                                color: Colors.black12,
-                                blurRadius: 4,
-                                offset: Offset(0, 2),
-                              ),
-                            ],
-                          ),
-                          child: Text(
-                            'Test',
-                            style: TextStyle(
-                              fontSize: isSmallDevice ? 12 : 14,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: AllocatedRouteWidget(
-                        key: allotedRouteKey,
-                        attendanceModel: attendanceModel,
-                        // routeList: routeList,
-                        // onRefresh: refreshScreen,
-                      ),
-                    ),
-                  ],
-                ),
-                Column(
+          body: 
+           Column(
                   children: [
                     attendanceInfo(),
                     Expanded(
-                      child: DrsselectionBottomSheet(
-                        key: drsSelectionKey,
-                        tripId: 0,
-                        showTripInfoUpdate: true,
-                        onRefresh: refreshScreen,
-                      ),
-                    ),
-                  ],
-                ),
-                Column(
-                  children: [
-                    attendanceInfo(),
-                    Expanded(
-                      child: RunningTrips(
-                        key: runningTripsKey,
-                        // deliveryList: tripsList,
-                        attendanceModel: attendanceModel,
-                        // onRefresh: refreshScreen
-                      ),
-                    ),
-                  ],
-                ),
-                Column(
-                  children: [
-                    attendanceInfo(),
-                    Expanded(
-                      child: MidMileTripList(
-                        key: midMileTripsKey,
+                      child: TripExpensListPage(
+                        key: tripExpenseListKey,
+                        // attendanceModel: attendanceModel,
                       ),
                     ),
                   ],
                 )
-              ],
-            ),
-          )
+          
+          // Container(
+          //   color: CommonColors.blueGrey?.withOpacity(0.1),
+          //   child: IndexedStack(
+          //     index: _selectedIndex,
+          //     children: [
+          //       Column(
+          //         children: [
+          //           attendanceInfo(),
+          //           const SizedBox(height: 16),
+          //           Visibility(
+          //             visible: ENV.isDebugging,
+          //             child: GestureDetector(
+          //               onTap: () async {
+          //                 Get.to(const OsmMapScreen());
+          //               },
+          //               child: Container(
+          //                 padding: EdgeInsets.symmetric(
+          //                     horizontal: isSmallDevice ? 8 : 16,
+          //                     vertical: isSmallDevice ? 8 : 12),
+          //                 margin: EdgeInsets.only(
+          //                     top: 16,
+          //                     bottom: 4,
+          //                     left: isSmallDevice ? 8 : 16,
+          //                     right: isSmallDevice ? 8 : 16),
+          //                 decoration: BoxDecoration(
+          //                   color: CommonColors.colorPrimary,
+          //                   borderRadius: BorderRadius.circular(12),
+          //                   boxShadow: const [
+          //                     BoxShadow(
+          //                       color: Colors.black12,
+          //                       blurRadius: 4,
+          //                       offset: Offset(0, 2),
+          //                     ),
+          //                   ],
+          //                 ),
+          //                 child: Text(
+          //                   'Test',
+          //                   style: TextStyle(
+          //                     fontSize: isSmallDevice ? 12 : 14,
+          //                     fontWeight: FontWeight.w500,
+          //                     color: Colors.white,
+          //                   ),
+          //                 ),
+          //               ),
+          //             ),
+          //           ),
+          //           Expanded(
+          //             child: AllocatedRouteWidget(
+          //               key: allotedRouteKey,
+          //               attendanceModel: attendanceModel,
+          //               // routeList: routeList,
+          //               // onRefresh: refreshScreen,
+          //             ),
+          //           ),
+          //         ],
+          //       ),
+          //       Column(
+          //         children: [
+          //           attendanceInfo(),
+          //           Expanded(
+          //             child: DrsselectionBottomSheet(
+          //               key: drsSelectionKey,
+          //               tripId: 0,
+          //               showTripInfoUpdate: true,
+          //               onRefresh: refreshScreen,
+          //             ),
+          //           ),
+          //         ],
+          //       ),
+          //       Column(
+          //         children: [
+          //           attendanceInfo(),
+          //           Expanded(
+          //             child: RunningTrips(
+          //               key: runningTripsKey,
+          //               // deliveryList: tripsList,
+          //               attendanceModel: attendanceModel,
+          //               // onRefresh: refreshScreen
+          //             ),
+          //           ),
+          //         ],
+          //       ),
+          //      if(ENABLE_TRIPEXPENSE)...[
+          //        Column(
+          //         children: [
+          //           attendanceInfo(),
+          //           Expanded(
+          //             child: TripExpensListPage(
+          //               key: tripExpenseListKey,
+          //               attendanceModel: attendanceModel,
+          //             ),
+          //           ),
+          //         ],
+          //       )
+          //      ] else...[
+          //        Column(
+          //           children: [
+          //             attendanceInfo(),
+          //             Expanded(
+          //               child: MidMileTripList(
+          //                 key: midMileTripsKey,
+          //               ),
+          //             ),
+          //           ],
+          //         )
+          //      ]
+               
+          //     ],
+          //   ),
+          // )
+         
+         
           // PageView(
           //   physics: const NeverScrollableScrollPhysics(),
           //   controller: _pageController,
@@ -1777,7 +1752,11 @@ class _HomeScreen extends State<HomeScreen>
           } else if (_selectedIndex == 2) {
             runningTripsKey.currentState?.onRefresh();
           } else if (_selectedIndex == 3) {
-            midMileTripsKey.currentState?.onRefresh();
+           if(ENABLE_TRIPEXPENSE){
+            tripExpenseListKey.currentState?.onRefresh();
+           }else {
+             midMileTripsKey.currentState?.onRefresh();
+           }
           }
         });
       },

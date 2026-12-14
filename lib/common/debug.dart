@@ -6,7 +6,7 @@ class SESSION {
 class URL {
   static const imageBaseUrl = "https://greentrans.in:446/";
   static const baseUrl = "https://greentrans.in:444/API";
-  // static const baseUrl = "http://192.168.1.253:45461/API";
+  // static const baseUrl = "http://192.168.1.253:45459/API";
   // static const baseUrl = "http://192.168.1.253:45457/API";
 
   static const ewayBillLogin =
@@ -34,12 +34,17 @@ class USER {
 // //--------------GreenTransOtex-----------------
   // static String debuggingUserName = "10304@OTTEXGTI";
   // static String debuggingPassword = "IRFAN123";
+
   // static String debuggingUserName = "2220569129@OTEX";
   // static String debuggingPassword = "TASNEEM123";
-  static String debuggingUserName = "50203@OTTEXGTI";
-  static String debuggingPassword = "ALI@20305";
+  // static String debuggingUserName = "50203@OTTEXGTI";
+  // static String debuggingPassword = "ALI@20305";
+  
   // static String debuggingUserName = "10420@OTEX";
   // static String debuggingPassword = "10420@123";
+  
   // static String debuggingUserName = "8287371289";
   // static String debuggingPassword = "test@123";
+  static String debuggingUserName = "8851838030";
+  static String debuggingPassword = "AKASH@TEST";
 }

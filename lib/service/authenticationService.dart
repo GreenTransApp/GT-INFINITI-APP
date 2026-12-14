@@ -8,6 +8,7 @@ import 'package:gtlmd/common/CommonResponse.dart' hide CommonResponse;
 import 'package:gtlmd/common/Environment.dart';
 import 'package:gtlmd/common/Toast.dart';
 import 'package:gtlmd/common/commonResponse.dart';
+import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/tripExpenseDashboard.dart';
 import 'package:gtlmd/pages/dashboard/userDashboard/userDashboardPage.dart';
 import 'package:gtlmd/pages/home/Model/validateDeviceModel.dart';
 import 'package:gtlmd/pages/home/homeScreenPage.dart';
@@ -84,7 +85,12 @@ class AuthenticationService {
     // if(isNullOrEmpty(userData.drivercode)){
     // Get.off(UserDashboardPage());
     // }else{
-    Get.off(HomeScreen());
+     if( savedUser.companyid.toString() == "11223345" ||  savedUser.companyid.toString() == "99883345"){
+        Get.off(HomeScreen());
+      } else{
+       Get.off(TripExpenseDashboard());
+      }
+  
     // }
   }
 
