@@ -1,6 +1,7 @@
- import 'dart:async';
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +18,7 @@ import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/uploadExpense/uploadE
 import 'package:record/record.dart';
 
 class UploadExpensePage extends StatefulWidget {
-   final TripExpenseModel? tripExpenseModel;
+  final TripExpenseModel? tripExpenseModel;
   const UploadExpensePage({super.key, this.tripExpenseModel});
 
   @override
@@ -47,7 +48,7 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
   Duration _recordingDuration = Duration.zero;
   Duration _audioDuration = Duration.zero;
   Duration _audioPosition = Duration.zero;
- List<String> expenseImages = [];
+  List<String> expenseImages = [];
   Timer? _recordingTimer;
 
   Future<void> _startRecording() async {
@@ -302,8 +303,14 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
   }
 
   void UpdateExpenseDocument() {
-
-      AdvanceRequestJsonParams param = AdvanceRequestJsonParams(
+    String expenseImagesBase64 = "";
+    List<String> base64Images = [];
+    for (String image in expenseImages) {
+      // bookingImagesBase64 += "${convertFilePathToBase64(image)}";
+      base64Images.add(convertFilePathToBase64(image));
+    }
+    expenseImagesBase64 = base64Images.join(',');
+    AdvanceRequestJsonParams param = AdvanceRequestJsonParams(
       tripid: tripExpenseModel.tripid,
       expensetype: "E",
       drivercode: tripExpenseModel.drivercode,
@@ -314,14 +321,13 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
       "prmjsondatastr": jsonEncode(param),
       "prmloginbranchcode": savedUser.loginbranchcode.toString(),
       "prmlogindivisionid": savedUser.logindivisionid.toString(),
+      "prmexpenseimagesstr": expenseImagesBase64,
       "prmusercode": savedUser.usercode.toString(),
       "prmmenucode": "GTI_GTAPP_TRIPEXPENSE",
       "prmsessionid": savedUser.sessionid.toString(),
     };
 
-   
     viewModel.updateExpenseDocument(params);
-  
   }
 
   Future<void> validateBeforeUpdate() async {
@@ -329,8 +335,12 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
     // String? address = await AppLocationService().getCurrentAddress();
     // loadingAlertService.hideLoading();
     if (isNullOrEmpty(_expenseAmtController.text.toString())) {
-       failToast("Please enter amount");
-        return;
+      failToast("Please enter amount");
+      return;
+    }
+    if (expenseImages.isEmpty) {
+      failToast("Please select expense image(s)");
+      return;
     }
 
     UpdateExpenseDocument();
@@ -360,8 +370,6 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
     );
   }
 
-
-  
   Widget _buildFormField({
     required String label,
     required bool isRequired,
@@ -537,13 +545,13 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                     ),
                   ),
                   SizedBox(height: SizeConfig.mediumVerticalSpacing),
-                 
+
                   _buildSpeechNoteSection(),
-                 
+
                   SizedBox(height: SizeConfig.mediumVerticalSpacing),
-                 
-               _buildDocumentUploadSection(),
-                 SizedBox(height: SizeConfig.mediumVerticalSpacing),
+
+                  _buildDocumentUploadSection(),
+                  SizedBox(height: SizeConfig.mediumVerticalSpacing),
                 ],
               ),
             ),
@@ -557,8 +565,7 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                 validateUnDeliveryForm();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor:
-                    CommonColors.colorPrimary!.withAlpha((0.3 * 255).toInt()),
+                backgroundColor: CommonColors.colorPrimary,
                 foregroundColor: CommonColors.White,
                 padding: EdgeInsets.symmetric(
                     vertical: SizeConfig.smallHorizontalPadding),
@@ -572,11 +579,13 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                 elevation: 0,
               ),
               child: Text(
-                'Upload Expense',
+                expenseImages.isEmpty
+                    ? 'Upload Expense'
+                    : 'Upload Expense (${expenseImages.length} photo${expenseImages.length > 1 ? 's' : ''})',
                 style: TextStyle(
-                  color: CommonColors.appBarColor,
+                  color: CommonColors.White,
                   fontSize: SizeConfig.mediumTextSize,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),
@@ -742,182 +751,209 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
     );
   }
 
+  bool _showImageError = false;
 
-Widget _buildDocumentUploadSection() {
-  return Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      // Document Upload Header
-      Container(
-        decoration: BoxDecoration(
-          color: CommonColors.colorPrimary!
-              .withAlpha((0.3 * 255).toInt()),
-          borderRadius: BorderRadius.circular(
-            SizeConfig.mediumRadius,
-          ),
+  Future<void> _pickImages() async {
+    final paths = await showMultiImageBottomSheetDialog(
+      context,
+      expenseImages,
+      false,
+    );
+    if (!mounted) return;
+    setState(() {
+      expenseImages = paths;
+      if (paths.isNotEmpty) _showImageError = false;
+    });
+  }
+
+  Widget _buildDocumentUploadSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildFormField(
+          label: "Bills / Receipts",
+          isRequired: true,
+          icon: Icons.receipt_long_outlined,
+          child: expenseImages.isEmpty
+              ? _buildEmptyUploadZone()
+              : _buildImageGrid(),
         ),
-        padding: EdgeInsets.symmetric(
-          horizontal: SizeConfig.horizontalPadding,
-          vertical: SizeConfig.verticalPadding,
-        ),
-        child: Row(
-          children: [
-            const Icon(
-              Icons.camera_alt_outlined,
-              color: Colors.black54,
-            ),
-            SizedBox(
-              width: SizeConfig.mediumHorizontalSpacing,
-            ),
-            const Text(
-              "DOCUMENT UPLOAD",
+        if (_showImageError && expenseImages.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 6, left: 4),
+            child: Text(
+              'Please add at least one photo',
               style: TextStyle(
-                color: Colors.black87,
-                fontWeight: FontWeight.w500,
+                color: Colors.red.shade700,
+                fontSize: SizeConfig.smallTextSize,
               ),
             ),
-            const Spacer(),
-            InkWell(
-              onTap: () async {
-                List<String> imagePaths =
-                    await showMultiImageBottomSheetDialog(
-                  context,
-                  expenseImages,
-                  false,
-                );
+          ),
+      ],
+    );
+  }
 
-                if (!mounted) return;
-
-                setState(() {
-                  expenseImages = imagePaths;
-                });
-              },
-              child: const Icon(
-                Icons.file_upload_outlined,
+  Widget _buildEmptyUploadZone() {
+    final primary = CommonColors.colorPrimary!;
+    return InkWell(
+      onTap: _pickImages,
+      borderRadius: BorderRadius.circular(SizeConfig.mediumRadius),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 16),
+        decoration: BoxDecoration(
+          color: primary.withAlpha(20),
+          borderRadius: BorderRadius.circular(SizeConfig.mediumRadius),
+          border: Border.all(
+            color: _showImageError ? Colors.red : primary,
+            width: 1.5,
+          ),
+        ),
+        child: Column(
+          children: [
+            Container(
+              height: 56,
+              width: 56,
+              decoration: BoxDecoration(
+                color: primary.withAlpha(40),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.add_a_photo_outlined, color: primary, size: 28),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'Add photos of bills / receipts',
+              style: TextStyle(
+                fontSize: SizeConfig.mediumTextSize,
+                fontWeight: FontWeight.w600,
+                color: CommonColors.appBarColor,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Tap to take a photo or choose from gallery',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: SizeConfig.smallTextSize,
                 color: Colors.black54,
-                size: 24,
+              ),
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton.icon(
+              onPressed: _pickImages,
+              icon: const Icon(Icons.upload_outlined, size: 18),
+              label: const Text('Add Photos'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: primary,
+                foregroundColor: CommonColors.White,
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(SizeConfig.smallRadius),
+                ),
               ),
             ),
           ],
         ),
       ),
+    );
+  }
 
-      // Selected Images Grid
-      if (expenseImages.isNotEmpty) ...[
-        SizedBox(
-          height: SizeConfig.mediumVerticalSpacing,
+  Widget _buildImageGrid() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '${expenseImages.length} photo${expenseImages.length > 1 ? 's' : ''} added',
+          style: TextStyle(
+            fontSize: SizeConfig.smallTextSize,
+            color: Colors.black54,
+          ),
         ),
-
+        const SizedBox(height: 8),
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          gridDelegate:
-              const SliverGridDelegateWithMaxCrossAxisExtent(
-            maxCrossAxisExtent: 200,
+          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+            maxCrossAxisExtent: 160,
             childAspectRatio: 1,
             crossAxisSpacing: 12,
             mainAxisSpacing: 12,
           ),
-          itemCount: expenseImages.length,
+          itemCount: expenseImages.length + 1, // +1 for "Add more" tile
           itemBuilder: (context, index) {
-            final imagePath = expenseImages[index];
-
-            final isNetworkImage =
-                imagePath.startsWith("https://") ||
-                imagePath.startsWith("http://");
-
-            return Stack(
-              children: [
-                Container(
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: Colors.grey.shade400,
-                      width: 1.5,
-                    ),
-                    borderRadius: BorderRadius.circular(14),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey.withAlpha(38),
-                        blurRadius: 6,
-                        offset: const Offset(2, 2),
-                      ),
-                    ],
-                    color: Colors.white,
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: SizedBox.expand(
-                      child: isNetworkImage
-                          ? Image.network(
-                              imagePath,
-                              fit: BoxFit.cover,
-                              loadingBuilder:
-                                  (context, child, progress) {
-                                if (progress == null) {
-                                  return child;
-                                }
-
-                                return const Center(
-                                  child: CircularProgressIndicator(),
-                                );
-                              },
-                              errorBuilder:
-                                  (context, error, stackTrace) {
-                                return Image.asset(
-                                  'assets/images/profile.png',
-                                  fit: BoxFit.cover,
-                                );
-                              },
-                            )
-                          : Image.file(
-                              File(imagePath),
-                              fit: BoxFit.cover,
-                              errorBuilder:
-                                  (context, error, stackTrace) {
-                                return Image.asset(
-                                  'assets/images/profile.png',
-                                  fit: BoxFit.cover,
-                                );
-                              },
-                            ),
-                    ),
-                  ),
-                ),
-
-                // Delete Image
-                Positioned(
-                  bottom: 8,
-                  right: 8,
-                  child: Material(
-                    color: Colors.white,
-                    shape: const CircleBorder(),
-                    elevation: 2,
-                    child: InkWell(
-                      customBorder: const CircleBorder(),
-                      onTap: () {
-                        setState(() {
-                          expenseImages.removeAt(index);
-                        });
-                      },
-                      child: const Padding(
-                        padding: EdgeInsets.all(6),
-                        child: Icon(
-                          Icons.delete,
-                          color: Colors.red,
-                          size: 22,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            );
+            if (index == expenseImages.length) return _buildAddMoreTile();
+            return _buildImageTile(index);
           },
         ),
       ],
-    ],
-  );
-}
+    );
+  }
 
+  Widget _buildAddMoreTile() {
+    final primary = CommonColors.colorPrimary!;
+    return InkWell(
+      onTap: _pickImages,
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        decoration: BoxDecoration(
+          color: primary.withAlpha(20),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: primary, width: 1.5),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.add_a_photo_outlined, color: primary, size: 28),
+            const SizedBox(height: 6),
+            Text('Add more',
+                style: TextStyle(color: primary, fontWeight: FontWeight.w500)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildImageTile(int index) {
+    final imagePath = expenseImages[index];
+    final isNetworkImage =
+        imagePath.startsWith("https://") || imagePath.startsWith("http://");
+
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(14),
+            child: isNetworkImage
+                ? Image.network(imagePath,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => Image.asset(
+                        'assets/images/profile.png',
+                        fit: BoxFit.cover))
+                : Image.file(File(imagePath),
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => Image.asset(
+                        'assets/images/profile.png',
+                        fit: BoxFit.cover)),
+          ),
+        ),
+        Positioned(
+          top: 6,
+          right: 6,
+          child: Material(
+            color: Colors.white,
+            shape: const CircleBorder(),
+            elevation: 2,
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: () => setState(() => expenseImages.removeAt(index)),
+              child: const Padding(
+                padding: EdgeInsets.all(4),
+                child: Icon(Icons.close, color: Colors.red, size: 18),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }

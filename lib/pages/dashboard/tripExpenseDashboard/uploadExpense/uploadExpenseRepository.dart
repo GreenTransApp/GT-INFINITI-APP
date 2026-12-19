@@ -13,14 +13,14 @@ class UploadExpenseRepository extends BaseRepository {
   StreamController<bool> viewDialog = StreamController();
   StreamController<CommonUpdateModel> updateExpenseResp = StreamController();
 
-
   Future<void> UpdateExpenseDocument(Map<String, String> params) async {
     viewDialog.add(true);
     final hasInternet = await NetworkStatusService().hasConnection;
 
     if (hasInternet) {
-     
-      CommonResponse resp = await apiPostWithModel("${lmdUrl}UpdateTripAmountAndExpense", params);
+      // CommonResponse resp = await apiPostWithModel("${lmdUrl}UpdateTripAmountAndExpense", params);
+      CommonResponse resp = await apiPostWithModel(
+          "${lmdUrl}UpdateTripAmountAndExpenseWithImgs", params);
       viewDialog.add(false);
       if (resp.commandStatus == 1) {
         Map<String, dynamic> table = jsonDecode(resp.dataSet.toString());
@@ -28,7 +28,7 @@ class UploadExpenseRepository extends BaseRepository {
         List<CommonUpdateModel> resultList = List.generate(
             list.length, (index) => CommonUpdateModel.fromJson(list[index]));
         CommonUpdateModel validateResponse = resultList[0];
-        
+
         if (validateResponse.CommandStatus == 1) {
           updateExpenseResp.add(resultList[0]);
         } else {
@@ -43,6 +43,4 @@ class UploadExpenseRepository extends BaseRepository {
     }
     // saveUnDeliveryLiveData.add(resp);
   }
-
-
 }

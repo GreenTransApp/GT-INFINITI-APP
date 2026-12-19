@@ -5,6 +5,8 @@ class ExpenseHistoryModel {
   String? transactiondate;
   String? status;
   String? speechnote;
+  String? passedtime;
+  String? executivecontactno;
 
   ExpenseHistoryModel({
     this.transactionno,
@@ -13,6 +15,8 @@ class ExpenseHistoryModel {
     this.transactiondate,
     this.status,
     this.speechnote,
+    this.passedtime,
+    this.executivecontactno,
   });
 
   factory ExpenseHistoryModel.fromJson(Map<String, dynamic> json) {
@@ -24,6 +28,8 @@ class ExpenseHistoryModel {
       transactiondate: json['transactiondate']?.toString() ?? '',
       status: json['status']?.toString() ?? '',
       speechnote: json['speechnote']?.toString() ?? '',
+      passedtime: json['passedtime']?.toString() ?? '',
+      executivecontactno: json['executivecontactno']?.toString() ?? '',
     );
   }
 
@@ -35,6 +41,8 @@ class ExpenseHistoryModel {
       'transactiondate': transactiondate,
       'status': status,
       'speechnote': speechnote,
+      'passedtime': passedtime,
+      'executivecontactno': executivecontactno
     };
   }
 }

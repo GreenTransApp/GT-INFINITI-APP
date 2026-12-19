@@ -1,12 +1,17 @@
 class AdvanceRequestJsonParams {
   int? tripid;
-   String? expensetype;
+  String? expensetype;
   String? drivercode;
   String? amount;
   String? speechtext;
 
-  AdvanceRequestJsonParams(
-      {this.expensetype, this.tripid, this.drivercode, this.amount, this.speechtext});
+  AdvanceRequestJsonParams({
+    this.expensetype,
+    this.tripid,
+    this.drivercode,
+    this.amount,
+    this.speechtext,
+  });
 
   AdvanceRequestJsonParams.fromJson(Map<String, dynamic> json) {
     tripid = json['tripid'];

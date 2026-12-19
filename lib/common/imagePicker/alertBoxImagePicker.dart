@@ -1,15 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:gtlmd/design_system/size_config.dart';
 import 'package:gtlmd/pages/imageEditor/data/image_editing_repository_impl.dart';
-import 'package:gtlmd/pages/imageEditor/presentation/image_editor_controller.dart';
-import 'package:gtlmd/pages/imageEditor/presentation/image_editor_screen.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:provider/provider.dart';
 
 final ImagePicker _picker = ImagePicker();
+final ImageEditingRepositoryImpl _imageEditingRepo =
+    ImageEditingRepositoryImpl();
 XFile? _image;
 
 //
@@ -115,39 +113,39 @@ Future<void> showImagePickerDialog(
   );
 }
 
-Future<XFile?> chooseGalleryImg(BuildContext context) async {
-  var galleryImg = await _picker.pickImage(source: ImageSource.gallery);
-  _image = galleryImg;
-  return editImage(context, _image?? XFile(''));
-  // askForEdit(context, _image);
+Future<XFile?> _pickAndEditImage(
+    BuildContext context, ImageSource source) async {
+  final XFile? pickedImg = await _picker.pickImage(source: source);
+  _image = pickedImg;
+  if (pickedImg == null || pickedImg.path.isEmpty) {
+    return null;
+  }
+  return editImage(context, pickedImg);
 }
+
+Future<XFile?> chooseGalleryImg(BuildContext context) =>
+    _pickAndEditImage(context, ImageSource.gallery);
 
 Future<XFile?> editImage(
-    BuildContext context,
-    XFile path,
+  BuildContext context,
+  XFile path,
 ) async {
-  final ImageEditorController ctrl = ImageEditorController(
-    repository: ImageEditingRepositoryImpl(),
-    initialImage: File(path.path),
-  );
+  if (path.path.isEmpty) return null;
 
-  final File? editedFile = await Get.to(
-    () => ChangeNotifierProvider.value(
-      value: ctrl,
-      child: ImageEditorScreen(
-        controller: ctrl,
-      ),
-    ),
-  );
-
-  // If user edited/saved the image
-  if (editedFile != null) {
-    return XFile(editedFile.path);
+  try {
+    final File? editedFile =
+        await _imageEditingRepo.cropImage(sourcePath: path.path);
+    if (editedFile != null) {
+      return XFile(editedFile.path);
+    }
+  } catch (error) {
+    debugPrint('Error in editImage: $error');
   }
 
-  // If editor was closed without editing, return original image
+  // If cropper was closed without saving or failed, return original image
   return path;
 }
+
 Future<XFile?> askForEdit(BuildContext context, XFile? path) async {
   if (path == null) return null;
 
@@ -163,18 +161,10 @@ Future<XFile?> askForEdit(BuildContext context, XFile? path) async {
                 TextButton(
                   child: const Text("Yes"),
                   onPressed: () async {
-                    final ImageEditorController ctrl = ImageEditorController(
-                        repository: ImageEditingRepositoryImpl(),
-                        initialImage: File(path.path));
-                    final File? editedFile =
-                        await Get.to(() => ChangeNotifierProvider.value(
-                              value: ctrl,
-                              child: ImageEditorScreen(controller: ctrl),
-                            ));
+                    final XFile? editedFile = await editImage(context, path);
 
                     if (context.mounted) {
-                      Navigator.pop(context,
-                          editedFile != null ? XFile(editedFile.path) : path);
+                      Navigator.pop(context, editedFile ?? path);
                     }
                   },
                 ),
@@ -195,9 +185,5 @@ Future<XFile?> askForEdit(BuildContext context, XFile? path) async {
   return result ?? path;
 }
 
-Future<XFile?> chooseCameraImg(BuildContext context) async {
-  var cameraImg = await _picker.pickImage(source: ImageSource.camera);
-  _image = cameraImg;
-  // return askForEdit(context, _image);
-  return  editImage(context, _image?? XFile(''));
-}
+Future<XFile?> chooseCameraImg(BuildContext context) =>
+    _pickAndEditImage(context, ImageSource.camera);
