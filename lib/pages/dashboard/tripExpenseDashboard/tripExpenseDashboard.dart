@@ -205,8 +205,8 @@ GlobalKey<TripExpensListPageState> tripExpenseListKey = GlobalKey();
 
   
     _subscriptions
-        .add(viewModel.validateDeviceLiveData.stream.listen((validate) {
-      setState(() async {
+        .add(viewModel.validateDeviceLiveData.stream.listen((validate) async {
+   
         if (validate.validlogin == "N" || validate.singledevice == "N") {
           failToast(validate.commandmessage.toString());
           authService.logout(context);
@@ -238,7 +238,7 @@ GlobalKey<TripExpensListPageState> tripExpenseListKey = GlobalKey();
         //   // getDashboardDetails();
         // }
        
-      });
+     
     }));
 
     _subscriptions.add(viewModel.isErrorLiveData.stream.listen((errMsg) {

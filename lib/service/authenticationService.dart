@@ -73,25 +73,26 @@ class AuthenticationService {
 
   void login(BuildContext context) {
     isAuthenticated.add(true);
-    //   UserModel userData = UserModel();
-    //   getUserData().then((user) => {
-    //           if (user.commandstatus == null || user.commandstatus == -1)
-    //             throw Exception("")
-    //           else
-    //             {
-    //               userData = user,
-    //             }
-    //         });
-    // if(isNullOrEmpty(userData.drivercode)){
-    // Get.off(UserDashboardPage());
-    // }else{
-     if( savedUser.companyid.toString() == "11223345" ||  savedUser.companyid.toString() == "99883345"){
-        Get.off(HomeScreen());
-      } else{
-       Get.off(TripExpenseDashboard());
-      }
-  
-    // }
+      UserModel userData = UserModel();
+      getUserData().then((user) => {
+              if (user.commandstatus == null || user.commandstatus == -1)
+                throw Exception("Unable to fetch user detail,Please try  again.")
+              else
+                {
+                  userData = user,
+          //         if(isNullOrEmpty(userData.drivercode)){
+          //           Get.off(UserDashboardPage())
+          // }else{
+          if( savedUser.companyid.toString() == "11223345" ||  savedUser.companyid.toString() == "99883345"){
+          Get.off(HomeScreen())
+          } else{
+          Get.off(TripExpenseDashboard())
+          // }
+
+          }
+                }
+            });
+
   }
 
   void logout(BuildContext context) {
