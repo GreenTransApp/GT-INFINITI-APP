@@ -4,7 +4,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:gtlmd/common/Colors.dart';
 import 'package:gtlmd/design_system/size_config.dart';
-import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/playbackWaveformPainter.dart';
+import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/helperUi/playbackWaveformPainter.dart';
 
 class WaveformPlayer extends StatefulWidget {
   const WaveformPlayer(
@@ -96,7 +96,7 @@ class _WaveformPlayerState extends State<WaveformPlayer> {
               onPressed: _duration == Duration.zero ? null : _toggle,
               icon: Icon(
                 _playing ? Icons.pause_circle : Icons.play_circle,
-                color: CommonColors.colorPrimary,
+                color: CommonColors.colorPrimary2,
                 size: 36,
               ),
             ),
@@ -114,7 +114,7 @@ class _WaveformPlayerState extends State<WaveformPlayer> {
                       painter: PlaybackWaveformPainter(
                         levels: widget.levels,
                         progress: progress,
-                        played: CommonColors.colorPrimary!,
+                        played: CommonColors.colorPrimary2,
                         unplayed: colors.outlineVariant,
                       ),
                     ),
