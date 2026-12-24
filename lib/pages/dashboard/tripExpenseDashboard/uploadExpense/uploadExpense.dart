@@ -14,10 +14,10 @@ import 'package:gtlmd/common/toast.dart';
 import 'package:gtlmd/design_system/size_config.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/TripExpense/model/tripExpenseModel.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/advanceRequest/model/advanecRequestJsonParams.dart';
-import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/dashedBorderPainter.dart';
+import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/helperUi/dashedBorderPainter.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/uploadExpense/uploadExpenseViewModel.dart';
-import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/waveformPainter.dart';
-import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/waveformPlayer.dart';
+import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/helperUi/waveformPainter.dart';
+import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/helperUi/waveformPlayer.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:record/record.dart';
 
