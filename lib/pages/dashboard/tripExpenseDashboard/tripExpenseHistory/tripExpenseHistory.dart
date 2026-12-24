@@ -531,400 +531,432 @@ Widget _buildFilterTabs() {
     final isAdvance = (item.transactiontype ?? '').toLowerCase() == 'advance';
 
     return Container(
-      margin: EdgeInsets.symmetric(
-        horizontal: SizeConfig.horizontalPadding,
-        vertical: 5,
-      ),
-      padding: EdgeInsets.all(SizeConfig.horizontalPadding),
-      decoration: BoxDecoration(
-        color: CommonColors.White,
-        borderRadius: BorderRadius.circular(SizeConfig.mediumRadius + 3),
-        border: Border.all(
-          color: Colors.grey.shade200,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withAlpha(9),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Transaction icon
-          Container(
-            height: 44,
-            width: 44,
+       margin: EdgeInsets.symmetric(
+              horizontal: SizeConfig.horizontalPadding,
+              vertical: 5,
+            ),
+            padding: EdgeInsets.all(SizeConfig.horizontalPadding),
             decoration: BoxDecoration(
-              color:isAdvance
-                  ? CommonColors.colorPrimary2.withAlpha(18)
-                  :  CommonColors.colorPrimary!.withAlpha(18),
-              borderRadius: BorderRadius.circular(13),
+              color: CommonColors.White,
+              borderRadius: BorderRadius.circular(SizeConfig.mediumRadius + 3),
+              border: Border.all(
+                color: Colors.grey.shade200,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withAlpha(9),
+                  blurRadius: 10,
+                  offset: const Offset(0, 3),
+                ),
+              ],
             ),
-            child: Icon(
-              isAdvance
-                  ? Icons.account_balance_wallet_outlined
-                  : Icons.receipt_long_outlined,
-              color: isAdvance
-                  ? CommonColors.colorPrimary2
-                  :  CommonColors.colorPrimary,
-              size: 23,
-            ),
-          ),
-
-          SizedBox(width: SizeConfig.smallHorizontalSpacing),
-
-          // Transaction details and voice note
-          Expanded(
-            flex: 4,
-            child: Column(
+      child: Column(
+        children: [
+          Container(
+            // margin: EdgeInsets.symmetric(
+            //   horizontal: SizeConfig.horizontalPadding,
+            //   vertical: 5,
+            // ),
+            // padding: EdgeInsets.all(SizeConfig.horizontalPadding),
+            // decoration: BoxDecoration(
+            //   color: CommonColors.White,
+            //   borderRadius: BorderRadius.circular(SizeConfig.mediumRadius + 3),
+            //   border: Border.all(
+            //     color: Colors.grey.shade200,
+            //   ),
+            //   boxShadow: [
+            //     BoxShadow(
+            //       color: Colors.black.withAlpha(9),
+            //       blurRadius: 10,
+            //       offset: const Offset(0, 3),
+            //     ),
+            //   ],
+            // ),
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "${item.transactiontype} Request" ?? '',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: SizeConfig.smallTextSize,
-                    // fontWeight: FontWeight.w700,
-                    color: CommonColors.grey600,
+                // Transaction icon
+                Container(
+                  height: 44,
+                  width: 44,
+                  decoration: BoxDecoration(
+                    color:isAdvance
+                        ? CommonColors.colorPrimary2.withAlpha(18)
+                        :  CommonColors.colorPrimary!.withAlpha(18),
+                    borderRadius: BorderRadius.circular(13),
+                  ),
+                  child: Icon(
+                    isAdvance
+                        ? Icons.account_balance_wallet_outlined
+                        : Icons.receipt_long_outlined,
+                    color: isAdvance
+                        ? CommonColors.colorPrimary2
+                        :  CommonColors.colorPrimary,
+                    size: 23,
                   ),
                 ),
-
-                // const SizedBox(height: 3),
-
-                // Text(
-                //   item.transactiontype ?? '',
-                //   style: TextStyle(
-                //     fontSize: SizeConfig.extraSmallTextSize,
-                //     color: Colors.grey.shade600,
-                //     fontWeight: FontWeight.w500,
-                //   ),
-                // ),
-
-                const SizedBox(height: 9),
-
-                // Amount
-                Row(
-                  children: [
-                    Text(
-                      '₹${item.transactionamount ?? 0}',
-                      style: TextStyle(
-                        fontSize: SizeConfig.mediumTextSize,
-                        fontWeight: FontWeight.w800,
-                        color: CommonColors.appBarColor,
-                      ),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 4),
-
-                // Date
-                Row(
-                  children: [
-                    Icon(
-                      Icons.calendar_today_outlined,
-                      size: 12,
-                      color: Colors.grey.shade500,
-                    ),
-                    const SizedBox(width: 5),
-                    Expanded(
-                      child: Text(
-                        item.transactiondate ?? '',
+          
+                SizedBox(width: SizeConfig.smallHorizontalSpacing),
+          
+                // Transaction details and voice note
+                Expanded(
+                  flex: 4,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "${item.transactiontype} Request" ?? '',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: SizeConfig.extraSmallTextSize,
-                          color: Colors.grey.shade600,
+                          fontSize: SizeConfig.smallTextSize,
+                          // fontWeight: FontWeight.w700,
+                          color: CommonColors.grey600,
                         ),
                       ),
-                    ),
-                  ],
-                ),
-
-                // Voice note
-                if (audioUrl.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 9,
-                            vertical: 8,
-                          ),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF3F4FA),
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: CommonColors.colorPrimary!.withAlpha(25),
+          
+                      // const SizedBox(height: 3),
+          
+                      // Text(
+                      //   item.transactiontype ?? '',
+                      //   style: TextStyle(
+                      //     fontSize: SizeConfig.extraSmallTextSize,
+                      //     color: Colors.grey.shade600,
+                      //     fontWeight: FontWeight.w500,
+                      //   ),
+                      // ),
+          
+                      const SizedBox(height: 9),
+          
+                      // Amount
+                      Row(
+                        children: [
+                          Text(
+                            '₹${item.transactionamount ?? 0}',
+                            style: TextStyle(
+                              fontSize: SizeConfig.mediumTextSize,
+                              fontWeight: FontWeight.w800,
+                              color: CommonColors.appBarColor,
                             ),
                           ),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.graphic_eq_rounded,
-                                size: 19,
-                                color: CommonColors.colorPrimary,
+                        ],
+                      ),
+          
+                      const SizedBox(height: 4),
+          
+                      // Date
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.calendar_today_outlined,
+                            size: 12,
+                            color: Colors.grey.shade500,
+                          ),
+                          const SizedBox(width: 5),
+                          Expanded(
+                            child: Text(
+                              item.transactiondate ?? '',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: SizeConfig.extraSmallTextSize,
+                                color: Colors.grey.shade600,
                               ),
-
-                              const SizedBox(width: 7),
-
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                            ),
+                          ),
+                        ],
+                      ),
+          
+                      // Voice note
+                      if (audioUrl.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+          
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 9,
+                                  vertical: 8,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFF3F4FA),
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color: CommonColors.colorPrimary!.withAlpha(25),
+                                  ),
+                                ),
+                                child: Row(
                                   children: [
-                                    Text(
-                                      'Voice Note',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: SizeConfig.extraSmallTextSize,
-                                        fontWeight: FontWeight.w700,
-                                        color: CommonColors.appBarColor,
+                                    Icon(
+                                      Icons.graphic_eq_rounded,
+                                      size: 19,
+                                      color: CommonColors.colorPrimary,
+                                    ),
+          
+                                    const SizedBox(width: 7),
+          
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'Voice Note',
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              fontSize: SizeConfig.extraSmallTextSize,
+                                              fontWeight: FontWeight.w700,
+                                              color: CommonColors.appBarColor,
+                                            ),
+                                          ),
+                                          Text(
+                                            isCurrentAudio
+                                                ? _formatAudioDuration(_audioDuration)
+                                                : 'Audio recording',
+                                            style: TextStyle(
+                                              fontSize: 10,
+                                              color: Colors.grey.shade600,
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
-                                    Text(
-                                      isCurrentAudio
-                                          ? _formatAudioDuration(_audioDuration)
-                                          : 'Audio recording',
-                                      style: TextStyle(
-                                        fontSize: 10,
-                                        color: Colors.grey.shade600,
+          
+                                    const SizedBox(width: 5),
+          
+                                    // Play / Pause
+                                    InkWell(
+                                      onTap: _isAudioLoading && isCurrentAudio
+                                          ? null
+                                          : () => _playVoiceNote(audioUrl),
+                                      borderRadius: BorderRadius.circular(30),
+                                      child: Container(
+                                        height: 36,
+                                        width: 36,
+                                        decoration: BoxDecoration(
+                                          color: CommonColors.colorPrimary2,
+                                          shape: BoxShape.circle,
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: CommonColors.colorPrimary!
+                                                  .withAlpha(45),
+                                              blurRadius: 6,
+                                              offset: const Offset(0, 2),
+                                            ),
+                                          ],
+                                        ),
+                                        child: _isAudioLoading && isCurrentAudio
+                                            ? const Padding(
+                                                padding: EdgeInsets.all(10),
+                                                child: CircularProgressIndicator(
+                                                  strokeWidth: 2,
+                                                  color: Colors.white,
+                                                ),
+                                              )
+                                            : Icon(
+                                                isCurrentAudio && _isAudioPlaying
+                                                    ? Icons.pause_rounded
+                                                    : Icons.play_arrow_rounded,
+                                                color: Colors.white,
+                                                size: 23,
+                                              ),
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
-
-                              const SizedBox(width: 5),
-
-                              // Play / Pause
-                              InkWell(
-                                onTap: _isAudioLoading && isCurrentAudio
-                                    ? null
-                                    : () => _playVoiceNote(audioUrl),
-                                borderRadius: BorderRadius.circular(30),
-                                child: Container(
-                                  height: 36,
-                                  width: 36,
-                                  decoration: BoxDecoration(
-                                    color: CommonColors.colorPrimary2,
-                                    shape: BoxShape.circle,
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: CommonColors.colorPrimary!
-                                            .withAlpha(45),
-                                        blurRadius: 6,
-                                        offset: const Offset(0, 2),
-                                      ),
-                                    ],
-                                  ),
-                                  child: _isAudioLoading && isCurrentAudio
-                                      ? const Padding(
-                                          padding: EdgeInsets.all(10),
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2,
-                                            color: Colors.white,
-                                          ),
-                                        )
-                                      : Icon(
-                                          isCurrentAudio && _isAudioPlaying
-                                              ? Icons.pause_rounded
-                                              : Icons.play_arrow_rounded,
-                                          color: Colors.white,
-                                          size: 23,
-                                        ),
-                                ),
+                            ),
+                          ],
+                        ),
+          
+                        // Audio progress
+                        if (isCurrentAudio) ...[
+                          const SizedBox(height: 3),
+                          SliderTheme(
+                            data: SliderTheme.of(context).copyWith(
+                              trackHeight: 3,
+                              thumbShape: const RoundSliderThumbShape(
+                                enabledThumbRadius: 5,
                               ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  // Audio progress
-                  if (isCurrentAudio) ...[
-                    const SizedBox(height: 3),
-                    SliderTheme(
-                      data: SliderTheme.of(context).copyWith(
-                        trackHeight: 3,
-                        thumbShape: const RoundSliderThumbShape(
-                          enabledThumbRadius: 5,
-                        ),
-                        overlayShape: const RoundSliderOverlayShape(
-                          overlayRadius: 10,
-                        ),
-                      ),
-                      child: Slider(
-                        value: _audioDuration.inMilliseconds > 0
-                            ? _audioPosition.inMilliseconds
-                                .clamp(0, _audioDuration.inMilliseconds)
-                                .toDouble()
-                            : 0,
-                        min: 0,
-                        max: _audioDuration.inMilliseconds > 0
-                            ? _audioDuration.inMilliseconds.toDouble()
-                            : 1,
-                        activeColor: CommonColors.colorPrimary,
-                        inactiveColor: Colors.grey.shade300,
-                        onChanged: _audioDuration.inMilliseconds > 0
-                            ? (value) {
-                                setState(() {
-                                  _audioPosition = Duration(
-                                    milliseconds: value.toInt(),
-                                  );
-                                });
-                                _audioPlayer.seek(
-                                  Duration(milliseconds: value.toInt()),
-                                );
-                              }
-                            : null,
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 5),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            _formatAudioDuration(_audioPosition),
-                            style: TextStyle(
-                              fontSize: 10,
-                              color: Colors.grey.shade600,
+                              overlayShape: const RoundSliderOverlayShape(
+                                overlayRadius: 10,
+                              ),
+                            ),
+                            child: Slider(
+                              value: _audioDuration.inMilliseconds > 0
+                                  ? _audioPosition.inMilliseconds
+                                      .clamp(0, _audioDuration.inMilliseconds)
+                                      .toDouble()
+                                  : 0,
+                              min: 0,
+                              max: _audioDuration.inMilliseconds > 0
+                                  ? _audioDuration.inMilliseconds.toDouble()
+                                  : 1,
+                              activeColor: CommonColors.colorPrimary,
+                              inactiveColor: Colors.grey.shade300,
+                              onChanged: _audioDuration.inMilliseconds > 0
+                                  ? (value) {
+                                      setState(() {
+                                        _audioPosition = Duration(
+                                          milliseconds: value.toInt(),
+                                        );
+                                      });
+                                      _audioPlayer.seek(
+                                        Duration(milliseconds: value.toInt()),
+                                      );
+                                    }
+                                  : null,
                             ),
                           ),
-                          Text(
-                            _formatAudioDuration(_audioDuration),
-                            style: TextStyle(
-                              fontSize: 10,
-                              color: Colors.grey.shade600,
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 5),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  _formatAudioDuration(_audioPosition),
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    color: Colors.grey.shade600,
+                                  ),
+                                ),
+                                Text(
+                                  _formatAudioDuration(_audioDuration),
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    color: Colors.grey.shade600,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],
+                      ],
+          
+                       ],
+                  ),
+                ),
+          
+                const SizedBox(width: 8),
+          
+                // Status badge
+                Expanded(
+                  flex: 1,
+                  child: Align(
+                    alignment: Alignment.topRight,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 6,
                       ),
-                    ),
-                  ],
-                ],
-
-                SizedBox(height: SizeConfig.smallVerticalSpacing),
-                Row(
-                  children: [
-                    Icon(
-                      Symbols.history_2,
-                      size: 12,
-                      color: Colors.grey.shade500,
-                    ),
-                    const SizedBox(width: 5),
-                    Expanded(
-                      child: RichText(
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        text: TextSpan(
-                          style: TextStyle(
-                            fontSize: SizeConfig.extraSmallTextSize,
-                            color: Colors.grey.shade600,
-                          ),
-                          children: [
-                            if (item.passedtime != '') ...[
-                              const TextSpan(text: 'Waiting '),
-                              TextSpan(
-                                text: item.passedtime,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.black87,
-                                ),
-                              ),
-                            ],
-                          ],
+                      decoration: BoxDecoration(
+                        color: statusColor.withAlpha(22),
+                        borderRadius: BorderRadius.circular(9),
+                        // border: Border.all(
+                        //   color: statusColor.withAlpha(70),
+                        // ),
+                      ),
+                      child: Text(
+                        item.status ?? '',
+                        textAlign: TextAlign.center,
+                        softWrap: true,
+                        style: TextStyle(
+                          color: statusColor,
+                          fontSize: SizeConfig.extraSmallTextSize,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    GestureDetector(
-                      onTap: () async {
-                        try {
-                          var url = Uri.parse("tel:${item.executivecontactno}");
-
-                          if (!await launchUrl(
-                            url,
-                            mode: LaunchMode.externalApplication,
-                          )) {
-                            failToast(
-                                "Something went wrong, please try again later");
-                          }
-                        } catch (err) {
-                          failToast(err.toString());
-                        }
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.all(7),
-                        decoration: BoxDecoration(
-                          color: Colors.green.shade50,
-                          // shape: BoxShape.circle,
-                          border: Border.all(
-                            color: Colors.green.shade100,
-                            width: 1,
-                          ),
-                          borderRadius: BorderRadius.all(Radius.circular(10))
-                        ),
-                        child: Row(
-                          children: [
-                           
-                            Icon(
-                              Icons.call_outlined,
-                              color: Colors.green.shade700,
-                              size: SizeConfig.largeIconSize,
-                            ),
-                            SizedBox(width: 10,),
-                             Text("Call",style: TextStyle(color:  Colors.green.shade700,fontWeight: FontWeight.bold,fontSize: SizeConfig.smallTextSize),)
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                )
+                  ),
+                ),
               ],
             ),
           ),
-
-          const SizedBox(width: 8),
-
-          // Status badge
-          Expanded(
-            flex: 1,
-            child: Align(
-              alignment: Alignment.topRight,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 6,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  color: statusColor.withAlpha(22),
-                  borderRadius: BorderRadius.circular(9),
-                  // border: Border.all(
-                  //   color: statusColor.withAlpha(70),
-                  // ),
-                ),
-                child: Text(
-                  item.status ?? '',
-                  textAlign: TextAlign.center,
-                  softWrap: true,
-                  style: TextStyle(
-                    color: statusColor,
-                    fontSize: SizeConfig.extraSmallTextSize,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+              const SizedBox(height: 10),
+        Divider(
+                thickness: 0.2,
+                color:  Colors.grey.shade500,
               ),
-            ),
-          ),
+                 const SizedBox(height: 10),
+           Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Icon(
+                            Symbols.history_2,
+                            size: 12,
+                            color: Colors.grey.shade500,
+                          ),
+                          const SizedBox(width: 5),
+                          Expanded(
+                            child: RichText(
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              text: TextSpan(
+                                style: TextStyle(
+                                  fontSize: SizeConfig.extraSmallTextSize,
+                                  color: Colors.grey.shade600,
+                                ),
+                                children: [
+                                  if (item.passedtime != '') ...[
+                                    const TextSpan(text: 'Waiting '),
+                                    TextSpan(
+                                      text: item.passedtime,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.black87,
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          GestureDetector(
+                            onTap: () async {
+                              try {
+                                var url = Uri.parse("tel:${item.executivecontactno}");
+          
+                                if (!await launchUrl(
+                                  url,
+                                  mode: LaunchMode.externalApplication,
+                                )) {
+                                  failToast(
+                                      "Something went wrong, please try again later");
+                                }
+                              } catch (err) {
+                                failToast(err.toString());
+                              }
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.all(7),
+                              decoration: BoxDecoration(
+                                color: Colors.green.shade50,
+                                // shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: Colors.green.shade100,
+                                  width: 1,
+                                ),
+                                borderRadius: BorderRadius.all(Radius.circular(10))
+                              ),
+                              child: Row(
+                                children: [
+                                 
+                                  Icon(
+                                    Icons.call_outlined,
+                                    color: Colors.green.shade700,
+                                    size: SizeConfig.largeIconSize,
+                                  ),
+                                  SizedBox(width: 10,),
+                                   Text("Call",style: TextStyle(color:  Colors.green.shade700,fontWeight: FontWeight.bold,fontSize: SizeConfig.smallTextSize),)
+                                ],
+                              ),
+                            ),
+                          ),
+                        
+                        ],
+                      ) 
         ],
       ),
     );

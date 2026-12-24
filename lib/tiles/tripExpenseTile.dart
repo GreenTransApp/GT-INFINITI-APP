@@ -257,93 +257,96 @@ class TripExpenseTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(SizeConfig.mediumRadius),
         // border: Border.all(color: CommonColors.dividerColor),
       ),
-      child: Row(
+      child: Column(
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  "FROM",
-                  style: TextStyle(
-                      fontWeight: FontWeight.w700, color: Colors.grey),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      "FROM",
+                      style: TextStyle(
+                          fontWeight: FontWeight.w700, color: Colors.grey),
+                    ),
+                    Text(
+                      origin.isEmpty ? '-' : origin,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: SizeConfig.smallTextSize,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    
+                  ],
                 ),
-                Text(
-                  origin.isEmpty ? '-' : origin,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontSize: SizeConfig.smallTextSize,
-                    fontWeight: FontWeight.w700,
-                  ),
+              ),
+              // Padding(
+              //   padding: const EdgeInsets.symmetric(horizontal: 6),
+              //   child: Icon(
+              //     Icons.arrow_forward_rounded,
+              //     color: CommonColors.colorPrimary,
+              //     size: 19,
+              //   ),
+              // ),
+              Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: Image.asset(
+              'assets/images/brancharrow.png',
+              width: 80,
+              height: 100,
+              fit: BoxFit.contain,
+            ),
+          ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    const Text(
+                      "TO",
+                      style: TextStyle(
+                          fontWeight: FontWeight.w700, color: Colors.grey),
+                    ),
+                    Text(
+                      destination.isEmpty ? '-' : destination,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.end,
+                      style: TextStyle(
+                        color: CommonColors.colorPrimary2,
+                        fontSize: SizeConfig.smallTextSize,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    
+                  ],
+                  
                 ),
-                 Row(
+              ),
+            ],
+          ),
+           Row(
                         children: [
                           // const Icon(
                           //   Icons.access_time_rounded,
                           //   color: Color(0xFFFFB18A),
                           //   size: 13,
                           // ),
-                          const SizedBox(width: 4),
-                          Expanded(
-                            child: Text(
-                              model.opendttime ?? '-',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: Colors.grey,
-                                fontSize: SizeConfig.extraSmallTextSize,
-                              ),
+                       
+                          Text(
+                            model.opendttime ?? '-',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: Colors.grey,
+                              fontSize: SizeConfig.extraSmallTextSize,
                             ),
                           ),
                         ],
                       ),
-              ],
-            ),
-          ),
-          // Padding(
-          //   padding: const EdgeInsets.symmetric(horizontal: 6),
-          //   child: Icon(
-          //     Icons.arrow_forward_rounded,
-          //     color: CommonColors.colorPrimary,
-          //     size: 19,
-          //   ),
-          // ),
-          Padding(
-  padding: const EdgeInsets.symmetric(horizontal: 6),
-  child: Image.asset(
-    'assets/images/brancharrow.png',
-    width: 80,
-    height: 100,
-    fit: BoxFit.contain,
-  ),
-),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                const Text(
-                  "TO",
-                  style: TextStyle(
-                      fontWeight: FontWeight.w700, color: Colors.grey),
-                ),
-                Text(
-                  destination.isEmpty ? '-' : destination,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.end,
-                  style: TextStyle(
-                    color: CommonColors.colorPrimary2,
-                    fontSize: SizeConfig.smallTextSize,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                
-              ],
-              
-            ),
-          ),
         ],
       ),
     );
