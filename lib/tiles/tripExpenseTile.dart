@@ -258,6 +258,7 @@ class TripExpenseTile extends StatelessWidget {
         // border: Border.all(color: CommonColors.dividerColor),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Row(
             children: [
@@ -284,20 +285,13 @@ class TripExpenseTile extends StatelessWidget {
                   ],
                 ),
               ),
-              // Padding(
-              //   padding: const EdgeInsets.symmetric(horizontal: 6),
-              //   child: Icon(
-              //     Icons.arrow_forward_rounded,
-              //     color: CommonColors.colorPrimary,
-              //     size: 19,
-              //   ),
-              // ),
+           
               Padding(
             padding: const EdgeInsets.symmetric(horizontal: 6),
             child: Image.asset(
               'assets/images/brancharrow.png',
               width: 80,
-              height: 100,
+              height: 50,
               fit: BoxFit.contain,
             ),
           ),
