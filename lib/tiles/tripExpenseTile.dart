@@ -85,112 +85,122 @@ class TripExpenseTile extends StatelessWidget {
   // --------------------------------------------------
 
   Widget _buildHeader() {
-    return Container(
+    return Card(
+        shape: RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(20),
+  ),
+      elevation: 3,
+      color: Colors.white,
       margin: EdgeInsets.only(
           top: SizeConfig.mediumHorizontalSpacing,
           left: SizeConfig.mediumHorizontalSpacing,
           right: SizeConfig.mediumHorizontalSpacing),
-      padding: EdgeInsets.symmetric(
-        horizontal: SizeConfig.horizontalPadding,
-        vertical: SizeConfig.smallVerticalPadding,
-      ),
-      decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(
-            Radius.circular(15),
-          ),
-          color: Colors.grey.withAlpha((0.2 * 100).toInt())),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Container(
-                height: 44,
-                width: 44,
-                decoration: BoxDecoration(
-                  color: CommonColors.colorPrimary,
-                  borderRadius: BorderRadius.circular(12),
+      // padding: EdgeInsets.symmetric(
+      //   horizontal: SizeConfig.horizontalPadding,
+      //   vertical: SizeConfig.smallVerticalPadding,
+      // ),
+      // decoration: BoxDecoration(
+      //     borderRadius: const BorderRadius.all(
+      //       Radius.circular(15),
+      //     ),
+      //     // color: Colors.grey.withAlpha((0.2 * 100).toInt())
+      //     color: Colors.white),
+          
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Container(
+                  height: 44,
+                  width: 44,
+                  decoration: BoxDecoration(
+                    color: CommonColors.colorPrimary!.withAlpha(40),
+                    borderRadius: BorderRadius.circular(50),
+                  ),
+                  child:  Icon(
+                    Icons.local_shipping_outlined,
+                    color: CommonColors.dangerColor,
+                    size: 24,
+                  ),
                 ),
-                child: const Icon(
-                  Icons.local_shipping_rounded,
-                  color: Colors.white,
-                  size: 24,
-                ),
-              ),
-              SizedBox(width: SizeConfig.smallHorizontalSpacing),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      model.vehicleno ?? '-',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontSize: SizeConfig.mediumTextSize + 2,
-                        fontWeight: FontWeight.w800,
+                SizedBox(width: SizeConfig.smallHorizontalSpacing),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        model.vehicleno ?? '-',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: Colors.black,
+                          fontSize: SizeConfig.mediumTextSize + 2,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.confirmation_number_outlined,
-                          color: Color(0xFFFFB18A),
-                          size: 13,
-                        ),
-                        const SizedBox(width: 4),
-                        Flexible(
-                          child: Text(
-                            'Trip ID: ${model.tripid ?? '-'}',
-                            style: TextStyle(
-                              color: Colors.grey,
-                              fontSize: SizeConfig.extraSmallTextSize,
-                              fontWeight: FontWeight.w600,
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.confirmation_number_outlined,
+                            color: Color(0xFFFFB18A),
+                            size: 13,
+                          ),
+                          const SizedBox(width: 4),
+                          Flexible(
+                            child: Text(
+                              'Trip ID: ${model.tripid ?? '-'}',
+                              style: TextStyle(
+                                color: Colors.grey,
+                                fontSize: SizeConfig.extraSmallTextSize,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 3),
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.access_time_rounded,
-                          color: Color(0xFFFFB18A),
-                          size: 13,
-                        ),
-                        const SizedBox(width: 4),
-                        Expanded(
-                          child: Text(
-                            model.opendttime ?? '-',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: Colors.grey,
-                              fontSize: SizeConfig.extraSmallTextSize,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+                        ],
+                      ),
+                      const SizedBox(height: 3),
+                      // Row(
+                      //   children: [
+                      //     const Icon(
+                      //       Icons.access_time_rounded,
+                      //       color: Color(0xFFFFB18A),
+                      //       size: 13,
+                      //     ),
+                      //     const SizedBox(width: 4),
+                      //     Expanded(
+                      //       child: Text(
+                      //         model.opendttime ?? '-',
+                      //         maxLines: 1,
+                      //         overflow: TextOverflow.ellipsis,
+                      //         style: TextStyle(
+                      //           color: Colors.grey,
+                      //           fontSize: SizeConfig.extraSmallTextSize,
+                      //         ),
+                      //       ),
+                      //     ),
+                      //   ],
+                      // ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 5),
-              _buildTripStatus(),
-            ],
-          ),
-          _buildRouteSection()
-        ],
+                const SizedBox(width: 5),
+                _buildTripStatus(),
+              ],
+            ),
+            _buildRouteSection()
+          ],
+        ),
       ),
     );
   }
 
   Widget _buildTripStatus() {
     final color =
-        _isTripStarted ? const Color(0xFF42D69B) : const Color(0xFFFFB15C);
+        _isTripStarted ? const Color.fromARGB(255, 24, 116, 79) : const Color(0xFFFFB15C);
 
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -198,16 +208,16 @@ class TripExpenseTile extends StatelessWidget {
         vertical: 6,
       ),
       decoration: BoxDecoration(
-        color: color.withAlpha(28),
+        color: color.withAlpha(40),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withAlpha(150)),
+        // border: Border.all(color: color.withAlpha(150)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
             _isTripStarted
-                ? Icons.check_circle_rounded
+                ? Icons.circle
                 : Icons.schedule_rounded,
             color: color,
             size: 13,
@@ -268,17 +278,47 @@ class TripExpenseTile extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
+                 Row(
+                        children: [
+                          // const Icon(
+                          //   Icons.access_time_rounded,
+                          //   color: Color(0xFFFFB18A),
+                          //   size: 13,
+                          // ),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Text(
+                              model.opendttime ?? '-',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: Colors.grey,
+                                fontSize: SizeConfig.extraSmallTextSize,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
               ],
             ),
           ),
+          // Padding(
+          //   padding: const EdgeInsets.symmetric(horizontal: 6),
+          //   child: Icon(
+          //     Icons.arrow_forward_rounded,
+          //     color: CommonColors.colorPrimary,
+          //     size: 19,
+          //   ),
+          // ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6),
-            child: Icon(
-              Icons.arrow_forward_rounded,
-              color: CommonColors.colorPrimary,
-              size: 19,
-            ),
-          ),
+  padding: const EdgeInsets.symmetric(horizontal: 6),
+  child: Image.asset(
+    'assets/images/brancharrow.png',
+    width: 80,
+    height: 100,
+    fit: BoxFit.contain,
+  ),
+),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -299,7 +339,9 @@ class TripExpenseTile extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
+                
               ],
+              
             ),
           ),
         ],
@@ -317,12 +359,12 @@ class TripExpenseTile extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(
-              Icons.account_balance_wallet_rounded,
-              color: CommonColors.colorPrimary,
-              size: 19,
-            ),
-            const SizedBox(width: 7),
+            // Icon(
+            //   Icons.account_balance_wallet_rounded,
+            //   color: CommonColors.colorPrimary,
+            //   size: 19,
+            // ),
+            // const SizedBox(width: 7),
             Text(
               'Expense Overview',
               style: TextStyle(
@@ -351,7 +393,7 @@ class TripExpenseTile extends StatelessWidget {
                 title: 'Expense Booked',
                 amount: model.totalrouteexpense,
                 icon: Icons.receipt_long_rounded,
-                color: CommonColors.colorPrimary2,
+                color: CommonColors.dangerColor!,
                 background: const Color(0xFFFFE9DE),
               ),
             ),
@@ -376,14 +418,14 @@ class TripExpenseTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(SizeConfig.mediumRadius),
-        border: Border.all(color: color.withAlpha(45)),
+        // border: Border.all(color: color.withAlpha(45)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, color: CommonColors.colorPrimary, size: 17),
+              Icon(icon, color: color, size: 17),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
@@ -391,7 +433,7 @@ class TripExpenseTile extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: CommonColors.colorPrimary,
+                    color: color,
                     fontSize: SizeConfig.extraSmallTextSize,
                     fontWeight: FontWeight.w700,
                   ),
@@ -426,20 +468,20 @@ class TripExpenseTile extends StatelessWidget {
   ) {
     return Row(
       children: [
-        Container(
-          height: 34,
-          width: 34,
-          decoration: BoxDecoration(
-            color: CommonColors.colorPrimary!.withAlpha(15),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Icon(
-            icon,
-            color: CommonColors.colorPrimary,
-            size: 19,
-          ),
-        ),
-        SizedBox(width: SizeConfig.smallHorizontalSpacing),
+        // Container(
+        //   height: 34,
+        //   width: 34,
+        //   decoration: BoxDecoration(
+        //     color: CommonColors.colorPrimary!.withAlpha(15),
+        //     borderRadius: BorderRadius.circular(10),
+        //   ),
+        //   child: Icon(
+        //     icon,
+        //     color: CommonColors.colorPrimary,
+        //     size: 19,
+        //   ),
+        // ),
+        // SizedBox(width: SizeConfig.smallHorizontalSpacing),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -477,9 +519,12 @@ class TripExpenseTile extends StatelessWidget {
         _buildActionTile(
           title: 'Advance Request',
           subtitle: 'Request money during your trip',
-          icon: Icons.account_balance_wallet_rounded,
-          color: CommonColors.colorPrimary!,
-          background: const Color(0xFFFFF0E8),
+          icon: Icons.account_balance_wallet_outlined,
+          color: CommonColors.white!,
+          // background: CommonColors.colorPrimary2,
+          background: const Color.fromARGB(255, 14, 81, 198),
+          textColor: CommonColors.white!,
+
           onTap: () {
             Get.to(
               () => AdvanceRequestPage(tripExpenseModel: model),
@@ -490,9 +535,10 @@ class TripExpenseTile extends StatelessWidget {
         _buildActionTile(
           title: 'Upload Expense Documents',
           subtitle: 'Submit bills, receipts and challans',
-          icon: Icons.cloud_upload_rounded,
-          color: CommonColors.colorPrimary!,
-          background: const Color(0xFFEEF0F7),
+          icon: Icons.cloud_upload_outlined,
+          color: CommonColors.dangerColor!,
+          background: CommonColors.white!,
+          textColor: CommonColors.appBarColor,
           onTap: () {
             Get.to(
               () => UploadExpensePage(tripExpenseModel: model),
@@ -508,6 +554,7 @@ class TripExpenseTile extends StatelessWidget {
     required String subtitle,
     required IconData icon,
     required Color color,
+    required Color textColor,
     required Color background,
     required VoidCallback onTap,
   }) {
@@ -540,7 +587,7 @@ class TripExpenseTile extends StatelessWidget {
                 height: 43,
                 width: 43,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: color.withAlpha(40),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(
@@ -557,7 +604,7 @@ class TripExpenseTile extends StatelessWidget {
                     Text(
                       title,
                       style: TextStyle(
-                        color: CommonColors.appBarColor,
+                        color: textColor,
                         fontSize: SizeConfig.smallTextSize,
                         fontWeight: FontWeight.w700,
                       ),
@@ -566,7 +613,7 @@ class TripExpenseTile extends StatelessWidget {
                     Text(
                       subtitle,
                       style: TextStyle(
-                        color: Colors.grey.shade600,
+                        color: textColor,
                         fontSize: SizeConfig.extraSmallTextSize,
                       ),
                     ),
@@ -624,14 +671,16 @@ class TripExpenseTile extends StatelessWidget {
               Text(
                 'View All',
                 style: TextStyle(
+                  color:const Color.fromARGB(255, 14, 81, 198),
                   fontSize: SizeConfig.extraSmallTextSize,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(width: 4),
-              const Icon(
+               Icon(
                 Icons.arrow_forward_rounded,
                 size: 16,
+                color: const Color.fromARGB(255, 14, 81, 198) ,
               ),
             ],
           ),
