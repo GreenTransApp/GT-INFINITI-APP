@@ -4,7 +4,6 @@ import 'dart:io';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:gtlmd/common/Colors.dart';
 import 'package:gtlmd/common/Toast.dart';
 import 'package:gtlmd/common/Utils.dart';
@@ -14,12 +13,13 @@ import 'package:gtlmd/design_system/size_config.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/TripExpense/model/tripExpenseModel.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/advanceRequest/advanceRequestViewModel.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/advanceRequest/model/advanecRequestJsonParams.dart';
-
+import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/waveformPainter.dart';
+import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/waveformPlayer.dart';
 import 'package:record/record.dart';
 
 class AdvanceRequestPage extends StatefulWidget {
   final TripExpenseModel? tripExpenseModel;
-  const AdvanceRequestPage({super.key,required this.tripExpenseModel});
+  const AdvanceRequestPage({super.key, required this.tripExpenseModel});
 
   @override
   State<AdvanceRequestPage> createState() => _AdvanceRequestPageState();
@@ -38,7 +38,8 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
 // Audio recording
   final AudioRecorder _audioRecorder = AudioRecorder();
   final AudioPlayer _audioPlayer = AudioPlayer();
-
+  ValueNotifier<List<double>> _levels = ValueNotifier<List<double>>([]);
+  StreamSubscription<Amplitude>? _sub;
   String? _speechNotePath;
   String? _speechNoteBase64;
 
@@ -71,6 +72,16 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
 
       final filePath =
           '${Directory.systemTemp.path}/advance_note_${DateTime.now().millisecondsSinceEpoch}.m4a';
+
+      _levels.value = [];
+      _sub = _audioRecorder
+          .onAmplitudeChanged(const Duration(milliseconds: 80))
+          .listen((amp) {
+        final level = ((amp.current + 45) / 45).clamp(0.0, 1.0);
+        final next = [..._levels.value, level];
+        if (next.length > 200) next.removeAt(0);
+        _levels.value = next;
+      });
 
       await _audioRecorder.start(
         const RecordConfig(
@@ -109,6 +120,7 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
   Future<void> _stopRecording() async {
     try {
       _recordingTimer?.cancel();
+      await _sub?.cancel();
 
       final path = await _audioRecorder.stop();
 
@@ -141,6 +153,14 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
       debugPrint("Stop recording error: $e");
       failToast("Unable to save recording");
     }
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    _audioRecorder.dispose();
+    _levels.dispose();
+    super.dispose();
   }
 
   Future<void> _playAudio() async {
@@ -251,9 +271,8 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
     }
   }
 
-  
   void updateAmount() {
-      AdvanceRequestJsonParams param = AdvanceRequestJsonParams(
+    AdvanceRequestJsonParams param = AdvanceRequestJsonParams(
       tripid: tripExpenseModel.tripid,
       expensetype: "A",
       drivercode: tripExpenseModel.drivercode,
@@ -265,19 +284,19 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
       "prmloginbranchcode": savedUser.loginbranchcode.toString(),
       "prmlogindivisionid": savedUser.logindivisionid.toString(),
       "prmusercode": savedUser.usercode.toString(),
-      "prmspeedchfilepath": isNullOrEmpty(_speechNoteBase64)?"":_speechNoteBase64.toString(),
+      "prmspeedchfilepath":
+          isNullOrEmpty(_speechNoteBase64) ? "" : _speechNoteBase64.toString(),
       "prmmenucode": "GTI_GTAPP_TRIPEXPENSE",
       "prmsessionid": savedUser.sessionid.toString(),
     };
 
-   
     viewModel.updateAmount(params);
   }
 
   Future<void> validateBeforeUpdate() async {
     if (isNullOrEmpty(_amtController.text.toString())) {
-       failToast("Please enter amount");
-        return;
+      failToast("Please enter amount");
+      return;
     }
 
     updateAmount();
@@ -307,8 +326,6 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
     );
   }
 
-
-  
   Widget _buildFormField({
     required String label,
     required bool isRequired,
@@ -387,6 +404,16 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
     );
   }
 
+  Future<void> _toggle() async {
+    if (_isRecording) return; // ignore double taps
+    _isRecording = true;
+    try {
+      _isRecording ? await _stopRecording() : await _startRecording();
+    } finally {
+      _isRecording = false;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -425,9 +452,8 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
                     decoration: BoxDecoration(
                       color: CommonColors.colorPrimary!
                           .withAlpha((0.3 * 255).toInt()),
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(SizeConfig.mediumRadius),
-                        topRight: Radius.circular(SizeConfig.mediumRadius),
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(SizeConfig.mediumRadius),
                       ),
                     ),
                     child: Row(
@@ -443,7 +469,7 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Tripid ID : ${tripExpenseModel.tripid} ',
+                              'Trip ID : ${tripExpenseModel.tripid} ',
                               style: TextStyle(
                                 fontSize: SizeConfig.smallTextSize,
                                 fontWeight: FontWeight.w600,
@@ -462,7 +488,6 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
                       ],
                     ),
                   ),
-                  const Divider(height: 1),
                   SizedBox(height: SizeConfig.mediumVerticalSpacing),
                   // Date and Time row
                   _buildFormField(
@@ -498,8 +523,7 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
                 validateUnDeliveryForm();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor:
-                    CommonColors.colorPrimary!.withAlpha((0.3 * 255).toInt()),
+                backgroundColor: CommonColors.colorPrimary,
                 foregroundColor: CommonColors.White,
                 padding: EdgeInsets.symmetric(
                     vertical: SizeConfig.smallHorizontalPadding),
@@ -515,7 +539,7 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
               child: Text(
                 'Submit Request',
                 style: TextStyle(
-                  color: CommonColors.appBarColor,
+                  color: CommonColors.white,
                   fontSize: SizeConfig.mediumTextSize,
                   fontWeight: FontWeight.w500,
                 ),
@@ -534,139 +558,24 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
           isRequired: false,
           icon: Icons.mic_none,
           child: Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 14,
-              vertical: 14,
-            ),
-            decoration: BoxDecoration(
-              color: CommonColors.White,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: CommonColors.aliceBlue!,
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 14,
               ),
-            ),
-            child: Row(
-              children: [
-                // Microphone button
-                InkWell(
-                  onTap: _isRecording ? _stopRecording : _startRecording,
-                  borderRadius: BorderRadius.circular(30),
-                  child: Container(
-                    height: 46,
-                    width: 46,
-                    decoration: BoxDecoration(
-                      color: _isRecording
-                          ? Colors.red.withAlpha(25)
-                          : CommonColors.blue600!.withAlpha(25),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      _isRecording ? Icons.stop : Icons.mic,
-                      color: _isRecording ? Colors.red : CommonColors.blue600!,
-                      size: 25,
-                    ),
-                  ),
+              decoration: BoxDecoration(
+                color: CommonColors.White,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: CommonColors.aliceBlue!,
                 ),
-
-                const SizedBox(width: 12),
-
-                // Recording waveform
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        _isRecording
-                            ? "Recording..."
-                            : _speechNotePath != null
-                                ? "Recording completed"
-                                : "Tap microphone to record",
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 13,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      if (_isRecording)
-                        Row(
-                          children: List.generate(
-                            12,
-                            (index) => Expanded(
-                              child: Container(
-                                margin: const EdgeInsets.symmetric(
-                                  horizontal: 2,
-                                ),
-                                height: index.isEven ? 17 : 9,
-                                decoration: BoxDecoration(
-                                  color: CommonColors.blue600,
-                                  borderRadius: BorderRadius.circular(5),
-                                ),
-                              ),
-                            ),
-                          ),
-                        )
-                      else if (_speechNotePath != null)
-                        Row(
-                          children: [
-                            IconButton(
-                              onPressed: _playAudio,
-                              icon: Icon(
-                                _isPlaying
-                                    ? Icons.pause_circle
-                                    : Icons.play_circle,
-                                color: CommonColors.blue600,
-                                size: 30,
-                              ),
-                              padding: EdgeInsets.zero,
-                              constraints: const BoxConstraints(),
-                            ),
-                            const SizedBox(width: 8),
-                            const Expanded(
-                              child: Text(
-                                "Audio ready to play",
-                                style: TextStyle(fontSize: 11),
-                              ),
-                            ),
-                          ],
-                        )
-                      else
-                        Container(
-                          height: 4,
-                          decoration: BoxDecoration(
-                            color: Colors.grey.shade200,
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-
-                const SizedBox(width: 8),
-
-                Text(
-                  _formatDuration(
-                    _isRecording ? _recordingDuration : _audioDuration,
-                  ),
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-
-                if (_speechNotePath != null || _isRecording) ...[
-                  const SizedBox(width: 8),
-                  InkWell(
-                    onTap: _deleteRecording,
-                    child: const Icon(
-                      Icons.refresh,
-                      color: Colors.red,
-                      size: 22,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
+              ),
+              child: _speechNotePath == null
+                  ? buildRecordAudio()
+                  : WaveformPlayer(
+                      path: _speechNotePath!,
+                      levels: _levels.value,
+                      onDelete: _deleteRecording,
+                    )),
         ),
         if (_isRecording)
           Padding(
@@ -679,6 +588,118 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
               ),
             ),
           ),
+      ],
+    );
+  }
+
+  Widget buildRecordAudio() {
+    return Row(
+      children: [
+        // Microphone button
+        InkWell(
+          onTap: _isRecording ? _stopRecording : _startRecording,
+          borderRadius: BorderRadius.circular(30),
+          child: Container(
+            height: 46,
+            width: 46,
+            decoration: BoxDecoration(
+              color: _isRecording
+                  ? Colors.red.withAlpha(25)
+                  : CommonColors.blue600!.withAlpha(25),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              _isRecording ? Icons.stop : Icons.mic,
+              color: _isRecording ? Colors.red : CommonColors.blue600!,
+              size: 25,
+            ),
+          ),
+        ),
+
+        const SizedBox(width: 12),
+
+        // Recording waveform
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _isRecording
+                        ? "Recording..."
+                        : _speechNotePath != null
+                            ? "Recording completed"
+                            : "Tap to record",
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 13,
+                    ),
+                  ),
+                  const Text(
+                    "Say what this advance is for.",
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 13,
+                    ),
+                  )
+                ],
+              ),
+              const SizedBox(height: 6),
+              if (_isRecording)
+                Row(
+                  children: [
+                    Expanded(
+                      child: SizedBox(
+                        height: 56,
+                        child: CustomPaint(
+                          painter: WaveformPainter(
+                            _levels,
+                            CommonColors.colorPrimary!,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+            ],
+          ),
+        ),
+
+        const SizedBox(width: 8),
+
+        if (_speechNotePath != null)
+          Text(
+            _formatDuration(
+              _isRecording ? _recordingDuration : _audioDuration,
+            ),
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+
+        if (_speechNotePath != null || _isRecording) ...[
+          const SizedBox(width: 8),
+          Material(
+            color: Colors.red.shade50,
+            shape: const CircleBorder(),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: _deleteRecording,
+              child: const SizedBox(
+                width: 40,
+                height: 40,
+                child: Icon(
+                  Icons.delete_outline_rounded,
+                  color: Colors.red,
+                  size: 20,
+                ),
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }

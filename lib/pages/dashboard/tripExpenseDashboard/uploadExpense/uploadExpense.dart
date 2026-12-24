@@ -15,6 +15,9 @@ import 'package:gtlmd/design_system/size_config.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/TripExpense/model/tripExpenseModel.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/advanceRequest/model/advanecRequestJsonParams.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/uploadExpense/uploadExpenseViewModel.dart';
+import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/waveformPainter.dart';
+import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/waveformPlayer.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:record/record.dart';
 
 class UploadExpensePage extends StatefulWidget {
@@ -49,6 +52,8 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
   Duration _audioDuration = Duration.zero;
   Duration _audioPosition = Duration.zero;
   List<String> expenseImages = [];
+  ValueNotifier<List<double>> _levels = ValueNotifier<List<double>>([]);
+  StreamSubscription<Amplitude>? _sub;
   Timer? _recordingTimer;
 
   Future<void> _startRecording() async {
@@ -71,6 +76,16 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
 
       final filePath =
           '${Directory.systemTemp.path}/advance_note_${DateTime.now().millisecondsSinceEpoch}.m4a';
+
+      _levels.value = [];
+      _sub = _audioRecorder
+          .onAmplitudeChanged(const Duration(milliseconds: 80))
+          .listen((amp) {
+        final level = ((amp.current + 45) / 45).clamp(0.0, 1.0);
+        final next = [..._levels.value, level];
+        if (next.length > 200) next.removeAt(0);
+        _levels.value = next;
+      });
 
       await _audioRecorder.start(
         const RecordConfig(
@@ -187,6 +202,14 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
       _audioDuration = Duration.zero;
       _audioPosition = Duration.zero;
     });
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    _audioRecorder.dispose();
+    _levels.dispose();
+    super.dispose();
   }
 
   String _formatDuration(Duration duration) {
@@ -483,12 +506,14 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                     padding: EdgeInsets.symmetric(
                         horizontal: SizeConfig.horizontalPadding,
                         vertical: SizeConfig.verticalPadding),
+                    margin: EdgeInsets.only(
+                      top: SizeConfig.smallVerticalSpacing,
+                    ),
                     decoration: BoxDecoration(
                       color: CommonColors.colorPrimary!
                           .withAlpha((0.3 * 255).toInt()),
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(SizeConfig.mediumRadius),
-                        topRight: Radius.circular(SizeConfig.mediumRadius),
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(SizeConfig.mediumRadius),
                       ),
                     ),
                     child: Row(
@@ -523,7 +548,6 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                       ],
                     ),
                   ),
-                  const Divider(height: 1),
                   SizedBox(height: SizeConfig.mediumVerticalSpacing),
                   // Date and Time row
                   _buildFormField(
@@ -578,15 +602,27 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                 ),
                 elevation: 0,
               ),
-              child: Text(
-                expenseImages.isEmpty
-                    ? 'Upload Expense'
-                    : 'Upload Expense (${expenseImages.length} photo${expenseImages.length > 1 ? 's' : ''})',
-                style: TextStyle(
-                  color: CommonColors.White,
-                  fontSize: SizeConfig.mediumTextSize,
-                  fontWeight: FontWeight.w600,
-                ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Symbols.upload,
+                    size: SizeConfig.extraLargeIconSize,
+                  ),
+                  SizedBox(
+                    width: SizeConfig.extraSmallHorizontalPadding,
+                  ),
+                  Text(
+                    expenseImages.isEmpty
+                        ? 'Upload Expense'
+                        : 'Upload Expense (${expenseImages.length} photo${expenseImages.length > 1 ? 's' : ''})',
+                    style: TextStyle(
+                      color: CommonColors.White,
+                      fontSize: SizeConfig.mediumTextSize,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -613,127 +649,13 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                 color: CommonColors.aliceBlue!,
               ),
             ),
-            child: Row(
-              children: [
-                // Microphone button
-                InkWell(
-                  onTap: _isRecording ? _stopRecording : _startRecording,
-                  borderRadius: BorderRadius.circular(30),
-                  child: Container(
-                    height: 46,
-                    width: 46,
-                    decoration: BoxDecoration(
-                      color: _isRecording
-                          ? Colors.red.withAlpha(25)
-                          : CommonColors.blue600!.withAlpha(25),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      _isRecording ? Icons.stop : Icons.mic,
-                      color: _isRecording ? Colors.red : CommonColors.blue600!,
-                      size: 25,
-                    ),
+            child: _speechNotePath == null
+                ? buildRecordAudio()
+                : WaveformPlayer(
+                    path: _speechNotePath!,
+                    levels: _levels.value,
+                    onDelete: _deleteRecording,
                   ),
-                ),
-
-                const SizedBox(width: 12),
-
-                // Recording waveform
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        _isRecording
-                            ? "Recording..."
-                            : _speechNotePath != null
-                                ? "Recording completed"
-                                : "Tap microphone to record",
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 13,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      if (_isRecording)
-                        Row(
-                          children: List.generate(
-                            12,
-                            (index) => Expanded(
-                              child: Container(
-                                margin: const EdgeInsets.symmetric(
-                                  horizontal: 2,
-                                ),
-                                height: index.isEven ? 17 : 9,
-                                decoration: BoxDecoration(
-                                  color: CommonColors.blue600,
-                                  borderRadius: BorderRadius.circular(5),
-                                ),
-                              ),
-                            ),
-                          ),
-                        )
-                      else if (_speechNotePath != null)
-                        Row(
-                          children: [
-                            IconButton(
-                              onPressed: _playAudio,
-                              icon: Icon(
-                                _isPlaying
-                                    ? Icons.pause_circle
-                                    : Icons.play_circle,
-                                color: CommonColors.blue600,
-                                size: 30,
-                              ),
-                              padding: EdgeInsets.zero,
-                              constraints: const BoxConstraints(),
-                            ),
-                            const SizedBox(width: 8),
-                            const Expanded(
-                              child: Text(
-                                "Audio ready to play",
-                                style: TextStyle(fontSize: 11),
-                              ),
-                            ),
-                          ],
-                        )
-                      else
-                        Container(
-                          height: 4,
-                          decoration: BoxDecoration(
-                            color: Colors.grey.shade200,
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-
-                const SizedBox(width: 8),
-
-                Text(
-                  _formatDuration(
-                    _isRecording ? _recordingDuration : _audioDuration,
-                  ),
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-
-                if (_speechNotePath != null || _isRecording) ...[
-                  const SizedBox(width: 8),
-                  InkWell(
-                    onTap: _deleteRecording,
-                    child: const Icon(
-                      Icons.refresh,
-                      color: Colors.red,
-                      size: 22,
-                    ),
-                  ),
-                ],
-              ],
-            ),
           ),
         ),
         if (_isRecording)
@@ -953,6 +875,119 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
             ),
           ),
         ),
+      ],
+    );
+  }
+
+  Widget buildRecordAudio() {
+    return Row(
+      children: [
+        // Microphone button
+        InkWell(
+          onTap: _isRecording ? _stopRecording : _startRecording,
+          borderRadius: BorderRadius.circular(30),
+          child: Container(
+            height: 46,
+            width: 46,
+            decoration: BoxDecoration(
+              color: _isRecording
+                  ? Colors.red.withAlpha(25)
+                  : CommonColors.blue600!.withAlpha(25),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              _isRecording ? Icons.stop : Icons.mic,
+              color: _isRecording ? Colors.red : CommonColors.blue600!,
+              size: 25,
+            ),
+          ),
+        ),
+
+        const SizedBox(width: 12),
+
+        // Recording waveform
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _isRecording
+                        ? "Recording..."
+                        : _speechNotePath != null
+                            ? "Recording completed"
+                            : "Tap to record",
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 13,
+                    ),
+                  ),
+                  const Text(
+                    "Say what this expense was for.",
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 13,
+                    ),
+                  )
+                ],
+              ),
+              const SizedBox(height: 6),
+              if (_isRecording)
+                Row(
+                  children: [
+                    Expanded(
+                      child: SizedBox(
+                        height: 56,
+                        child: CustomPaint(
+                          painter: WaveformPainter(
+                            _levels,
+                            CommonColors.colorPrimary!,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+            ],
+          ),
+        ),
+
+        const SizedBox(width: 8),
+
+        if (_speechNotePath != null)
+          Text(
+            _formatDuration(
+              _isRecording ? _recordingDuration : _audioDuration,
+            ),
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+
+        if (_speechNotePath != null || _isRecording) ...[
+          const SizedBox(width: 8),
+          Material(
+            color: Colors.red.shade50,
+            shape: const CircleBorder(),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: _deleteRecording,
+              child: const SizedBox(
+                width: 40,
+                height: 40,
+                child: Icon(
+                  Icons.delete_outline_rounded,
+                  color: Colors.red,
+                  size: 20,
+                ),
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }
