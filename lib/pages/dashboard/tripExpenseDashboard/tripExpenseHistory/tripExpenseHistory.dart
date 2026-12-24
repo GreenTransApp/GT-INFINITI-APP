@@ -269,7 +269,7 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
       ),
       padding: EdgeInsets.all(SizeConfig.horizontalPadding),
       decoration: BoxDecoration(
-        color: CommonColors.White,
+        color: CommonColors.colorPrimary2,
         borderRadius: BorderRadius.circular(SizeConfig.mediumRadius + 4),
         border: Border.all(
           color: CommonColors.colorPrimary!.withAlpha(25),
@@ -288,12 +288,12 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
             height: 52,
             width: 52,
             decoration: BoxDecoration(
-              color: CommonColors.colorPrimary!.withAlpha(18),
+              color: CommonColors.white!,
               borderRadius: BorderRadius.circular(15),
             ),
             child: Icon(
               Icons.local_shipping_outlined,
-              color: CommonColors.colorPrimary,
+              color: CommonColors.dangerColor,
               size: SizeConfig.largeIconSize + 5,
             ),
           ),
@@ -302,22 +302,22 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'TRIP DETAILS',
-                  style: TextStyle(
-                    fontSize: SizeConfig.extraSmallTextSize,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.grey.shade500,
-                    letterSpacing: 1,
-                  ),
-                ),
+                // Text(
+                //   'TRIP DETAILS',
+                //   style: TextStyle(
+                //     fontSize: SizeConfig.extraSmallTextSize,
+                //     fontWeight: FontWeight.w700,
+                //     color: Colors.grey.shade500,
+                //     letterSpacing: 1,
+                //   ),
+                // ),
                 const SizedBox(height: 7),
                 Row(
                   children: [
                     Icon(
                       Icons.confirmation_number_outlined,
                       size: 15,
-                      color: CommonColors.colorPrimary,
+                      color: CommonColors.white,
                     ),
                     const SizedBox(width: 5),
                     Expanded(
@@ -328,7 +328,7 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
                         style: TextStyle(
                           fontSize: SizeConfig.smallTextSize,
                           fontWeight: FontWeight.w700,
-                          color: CommonColors.appBarColor,
+                          color: CommonColors.white,
                         ),
                       ),
                     ),
@@ -340,17 +340,17 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
                     Icon(
                       Icons.directions_car_outlined,
                       size: 15,
-                      color: Colors.grey.shade600,
+                      color: CommonColors.white,
                     ),
                     const SizedBox(width: 5),
                     Expanded(
                       child: Text(
-                        'Vehicle: ${tripExpenseModel.vehicleno ?? '-'}',
+                        '${tripExpenseModel.vehicleno ?? '-'}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: SizeConfig.smallTextSize,
-                          color: Colors.grey.shade700,
+                          color: CommonColors.white,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -363,17 +363,17 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
                     Icon(
                       Icons.person_2_outlined,
                       size: 15,
-                      color: Colors.grey.shade600,
+                      color:CommonColors.white,
                     ),
                     const SizedBox(width: 5),
                     Expanded(
                       child: Text(
-                        'Driver Name: ${savedLogin.displayname ?? '-'}',
+                        '${savedLogin.displayname ?? '-'}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: SizeConfig.smallTextSize,
-                          color: Colors.grey.shade700,
+                          color: CommonColors.white,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -385,7 +385,7 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
           ),
           Icon(
             Icons.verified_outlined,
-            color: CommonColors.colorPrimary!.withAlpha(130),
+            color: CommonColors.white!.withAlpha(130),
             size: 22,
           ),
         ],
@@ -393,84 +393,106 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
     );
   }
 
-  Widget _buildFilterTabs() {
-    return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: SizeConfig.horizontalPadding,
-        vertical: SizeConfig.smallVerticalPadding,
+ 
+
+
+Widget _buildFilterTabs() {
+  final Map<String, int> filterCounts = {
+    'All': 1,
+    'Advance': 1,
+    'Expense': 0,
+  };
+
+  return Padding(
+    padding: EdgeInsets.symmetric(
+      horizontal: SizeConfig.horizontalPadding,
+      vertical: SizeConfig.smallVerticalPadding,
+    ),
+    child: Container(
+      height: 54,
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: const Color(0xFFEEF1F6),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: _filters.map((filter) {
           final isSelected = _selectedFilter == filter;
-
-          final icon = filter == 'All'
-              ? Icons.grid_view_rounded
-              : filter == 'Advance'
-                  ? Icons.account_balance_wallet_outlined
-                  : Icons.receipt_long_outlined;
+          final count = filterCounts[filter] ?? 0;
 
           return Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(12),
-                onTap: () {
-                  setState(() {
-                    _selectedFilter = filter;
-                  });
-                },
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 220),
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 11,
-                    horizontal: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: isSelected
-                        ? CommonColors.colorPrimary
-                        : CommonColors.White,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: isSelected
-                          ? CommonColors.colorPrimary!
-                          : Colors.grey.shade300,
-                    ),
-                    boxShadow: isSelected
-                        ? [
-                            BoxShadow(
-                              color: CommonColors.colorPrimary!.withAlpha(35),
-                              blurRadius: 7,
-                              offset: const Offset(0, 3),
-                            ),
-                          ]
-                        : [],
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        icon,
-                        size: 16,
-                        color: isSelected
-                            ? CommonColors.White
-                            : Colors.grey.shade600,
-                      ),
-                      const SizedBox(width: 5),
-                      Flexible(
-                        child: Text(
+            child: InkWell(
+              onTap: () {
+                setState(() {
+                  _selectedFilter = filter;
+                });
+              },
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeInOut,
+                decoration: BoxDecoration(
+                  color: isSelected
+                      ? CommonColors.White
+                      : Colors.transparent,
+                  borderRadius: BorderRadius.circular(14),
+                  boxShadow: isSelected
+                      ? [
+                          BoxShadow(
+                            color: Colors.black.withAlpha(12),
+                            blurRadius: 5,
+                            offset: const Offset(0, 2),
+                          ),
+                        ]
+                      : [],
+                ),
+                child: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
                           filter,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: SizeConfig.smallTextSize,
-                            fontWeight: FontWeight.w600,
+                            fontSize: SizeConfig.mediumTextSize,
+                            fontWeight: FontWeight.w700,
                             color: isSelected
-                                ? CommonColors.White
-                                : CommonColors.appBarColor,
+                                ? CommonColors.appBarColor
+                                : Colors.grey.shade600,
                           ),
                         ),
-                      ),
-                    ],
+
+                        const SizedBox(width: 8),
+
+                        if (isSelected)
+                          Container(
+                            width: 34,
+                            height: 34,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: CommonColors.colorPrimary,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Text(
+                              count.toString(),
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 15,
+                              ),
+                            ),
+                          )
+                        else
+                          Text(
+                            count.toString(),
+                            style: TextStyle(
+                              fontSize: SizeConfig.mediumTextSize,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.grey.shade600,
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -478,8 +500,9 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
           );
         }).toList(),
       ),
-    );
-  }
+    ),
+  );
+}
 
   Color _getStatusColor(String? status) {
     switch ((status ?? '').toLowerCase()) {
@@ -535,14 +558,18 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
             height: 44,
             width: 44,
             decoration: BoxDecoration(
-              color: CommonColors.colorPrimary!.withAlpha(18),
+              color:isAdvance
+                  ? CommonColors.colorPrimary2.withAlpha(18)
+                  :  CommonColors.colorPrimary!.withAlpha(18),
               borderRadius: BorderRadius.circular(13),
             ),
             child: Icon(
               isAdvance
                   ? Icons.account_balance_wallet_outlined
                   : Icons.receipt_long_outlined,
-              color: CommonColors.colorPrimary,
+              color: isAdvance
+                  ? CommonColors.colorPrimary2
+                  :  CommonColors.colorPrimary,
               size: 23,
             ),
           ),
@@ -556,13 +583,13 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  item.transactiontype ?? '',
+                  "${item.transactiontype} Request" ?? '',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: SizeConfig.smallTextSize,
-                    fontWeight: FontWeight.w700,
-                    color: CommonColors.appBarColor,
+                    // fontWeight: FontWeight.w700,
+                    color: CommonColors.grey600,
                   ),
                 ),
 
@@ -587,7 +614,7 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
                       style: TextStyle(
                         fontSize: SizeConfig.mediumTextSize,
                         fontWeight: FontWeight.w800,
-                        color: CommonColors.colorPrimary,
+                        color: CommonColors.appBarColor,
                       ),
                     ),
                   ],
@@ -686,7 +713,7 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
                                   height: 36,
                                   width: 36,
                                   decoration: BoxDecoration(
-                                    color: CommonColors.colorPrimary,
+                                    color: CommonColors.colorPrimary2,
                                     shape: BoxShape.circle,
                                     boxShadow: [
                                       BoxShadow(
@@ -805,7 +832,7 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
                           ),
                           children: [
                             if (item.passedtime != '') ...[
-                              const TextSpan(text: 'Elapsed Time: '),
+                              const TextSpan(text: 'Waiting '),
                               TextSpan(
                                 text: item.passedtime,
                                 style: const TextStyle(
@@ -839,16 +866,24 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
                         padding: const EdgeInsets.all(7),
                         decoration: BoxDecoration(
                           color: Colors.green.shade50,
-                          shape: BoxShape.circle,
+                          // shape: BoxShape.circle,
                           border: Border.all(
                             color: Colors.green.shade100,
                             width: 1,
                           ),
+                          borderRadius: BorderRadius.all(Radius.circular(10))
                         ),
-                        child: Icon(
-                          Icons.call_rounded,
-                          color: Colors.green.shade700,
-                          size: SizeConfig.extraLargeIconSize,
+                        child: Row(
+                          children: [
+                           
+                            Icon(
+                              Icons.call_outlined,
+                              color: Colors.green.shade700,
+                              size: SizeConfig.largeIconSize,
+                            ),
+                            SizedBox(width: 10,),
+                             Text("Call",style: TextStyle(color:  Colors.green.shade700,fontWeight: FontWeight.bold,fontSize: SizeConfig.smallTextSize),)
+                          ],
                         ),
                       ),
                     ),
@@ -873,9 +908,9 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
                 decoration: BoxDecoration(
                   color: statusColor.withAlpha(22),
                   borderRadius: BorderRadius.circular(9),
-                  border: Border.all(
-                    color: statusColor.withAlpha(70),
-                  ),
+                  // border: Border.all(
+                  //   color: statusColor.withAlpha(70),
+                  // ),
                 ),
                 child: Text(
                   item.status ?? '',
