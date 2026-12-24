@@ -14,6 +14,7 @@ import 'package:gtlmd/common/toast.dart';
 import 'package:gtlmd/design_system/size_config.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/TripExpense/model/tripExpenseModel.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/advanceRequest/model/advanecRequestJsonParams.dart';
+import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/dashedBorderPainter.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/uploadExpense/uploadExpenseViewModel.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/waveformPainter.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/waveformPlayer.dart';
@@ -414,8 +415,8 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                     text: label,
                     style: TextStyle(
                       fontSize: SizeConfig.smallTextSize,
-                      fontWeight: FontWeight.w500,
-                      color: CommonColors.darkCyanBlue!,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -510,18 +511,25 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                       top: SizeConfig.smallVerticalSpacing,
                     ),
                     decoration: BoxDecoration(
-                      color: CommonColors.colorPrimary!
-                          .withAlpha((0.3 * 255).toInt()),
+                      color: CommonColors.colorPrimary2,
                       borderRadius: BorderRadius.all(
                         Radius.circular(SizeConfig.mediumRadius),
                       ),
                     ),
                     child: Row(
                       children: [
-                        Icon(
-                          Icons.local_shipping_outlined,
-                          color: CommonColors.colorPrimary!,
-                          size: SizeConfig.largeIconSize,
+                        Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: const Color(
+                                0xFFFFF6EE), // soft cream/peach square backing
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Icon(
+                            Icons.local_shipping_outlined,
+                            color: CommonColors.colorPrimary!,
+                            size: SizeConfig.largeIconSize,
+                          ),
                         ),
                         SizedBox(width: SizeConfig.smallHorizontalSpacing),
                         Column(
@@ -533,14 +541,14 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                               style: TextStyle(
                                 fontSize: SizeConfig.smallTextSize,
                                 fontWeight: FontWeight.w600,
-                                color: CommonColors.appBarColor,
+                                color: CommonColors.white,
                               ),
                             ),
                             Text(
                               'Vehicle No. : ${tripExpenseModel.vehicleno} ',
                               style: TextStyle(
                                 fontSize: SizeConfig.smallTextSize,
-                                color: CommonColors.appBarColor,
+                                color: CommonColors.white,
                               ),
                             ),
                           ],
@@ -559,7 +567,15 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                       style: TextStyle(
                           color: CommonColors.appBarColor,
                           fontSize: SizeConfig.mediumTextSize),
-                      decoration: _inputDecoration("Enter Expense Amount "),
+                      decoration:
+                          _inputDecoration("Enter Expense Amount ").copyWith(
+                        prefixText: '₹ ',
+                        prefixStyle: TextStyle(
+                          color: CommonColors.colorPrimary2,
+                          fontSize: SizeConfig.mediumTextSize,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return 'Please enter expense amount';
@@ -589,12 +605,12 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                 validateUnDeliveryForm();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: CommonColors.colorPrimary,
+                backgroundColor: CommonColors.colorPrimary2,
                 foregroundColor: CommonColors.White,
                 padding: EdgeInsets.symmetric(
                     vertical: SizeConfig.smallHorizontalPadding),
                 side: BorderSide(
-                  color: CommonColors.colorPrimary!,
+                  color: CommonColors.colorPrimary2,
                   width: 2,
                 ),
                 shape: RoundedRectangleBorder(
@@ -716,65 +732,70 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
   }
 
   Widget _buildEmptyUploadZone() {
-    final primary = CommonColors.colorPrimary!;
     return InkWell(
       onTap: _pickImages,
       borderRadius: BorderRadius.circular(SizeConfig.mediumRadius),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 16),
-        decoration: BoxDecoration(
-          color: primary.withAlpha(20),
-          borderRadius: BorderRadius.circular(SizeConfig.mediumRadius),
-          border: Border.all(
-            color: _showImageError ? Colors.red : primary,
-            width: 1.5,
-          ),
+      child: CustomPaint(
+        foregroundPainter: DashedBorderPainter(
+          color: Colors.grey,
+          strokeWidth: 1.5,
+          radius: SizeConfig.mediumRadius,
+          dashLength: 6,
+          gapLength: 4,
         ),
-        child: Column(
-          children: [
-            Container(
-              height: 56,
-              width: 56,
-              decoration: BoxDecoration(
-                color: primary.withAlpha(40),
-                shape: BoxShape.circle,
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 16),
+          decoration: BoxDecoration(
+            color: CommonColors.white,
+            borderRadius: BorderRadius.circular(SizeConfig.mediumRadius),
+          ),
+          child: Column(
+            children: [
+              Container(
+                height: 56,
+                width: 56,
+                decoration: BoxDecoration(
+                  color: CommonColors.colorPrimary2.withAlpha(40),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(Icons.add_a_photo_outlined,
+                    color: CommonColors.colorPrimary2, size: 28),
               ),
-              child: Icon(Icons.add_a_photo_outlined, color: primary, size: 28),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              'Add photos of bills / receipts',
-              style: TextStyle(
-                fontSize: SizeConfig.mediumTextSize,
-                fontWeight: FontWeight.w600,
-                color: CommonColors.appBarColor,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              'Tap to take a photo or choose from gallery',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: SizeConfig.smallTextSize,
-                color: Colors.black54,
-              ),
-            ),
-            const SizedBox(height: 16),
-            ElevatedButton.icon(
-              onPressed: _pickImages,
-              icon: const Icon(Icons.upload_outlined, size: 18),
-              label: const Text('Add Photos'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: primary,
-                foregroundColor: CommonColors.White,
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(SizeConfig.smallRadius),
+              const SizedBox(height: 12),
+              Text(
+                'Add photos of bills / receipts',
+                style: TextStyle(
+                  fontSize: SizeConfig.mediumTextSize,
+                  fontWeight: FontWeight.w600,
+                  color: CommonColors.appBarColor,
                 ),
               ),
-            ),
-          ],
+              const SizedBox(height: 4),
+              Text(
+                'Tap to take a photo or choose from gallery',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: SizeConfig.smallTextSize,
+                  color: Colors.black54,
+                ),
+              ),
+              const SizedBox(height: 16),
+              ElevatedButton.icon(
+                onPressed: _pickImages,
+                icon: const Icon(Icons.upload_outlined, size: 18),
+                label: const Text('Add Photos'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: CommonColors.colorPrimary2,
+                  foregroundColor: CommonColors.White,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(SizeConfig.smallRadius),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -812,7 +833,7 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
   }
 
   Widget _buildAddMoreTile() {
-    final primary = CommonColors.colorPrimary!;
+    final primary = CommonColors.colorPrimary2!;
     return InkWell(
       onTap: _pickImages,
       borderRadius: BorderRadius.circular(14),
@@ -892,12 +913,12 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
             decoration: BoxDecoration(
               color: _isRecording
                   ? Colors.red.withAlpha(25)
-                  : CommonColors.blue600!.withAlpha(25),
+                  : CommonColors.colorPrimary2,
               shape: BoxShape.circle,
             ),
             child: Icon(
               _isRecording ? Icons.stop : Icons.mic,
-              color: _isRecording ? Colors.red : CommonColors.blue600!,
+              color: _isRecording ? Colors.red : CommonColors.white!,
               size: 25,
             ),
           ),
@@ -944,7 +965,7 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                         child: CustomPaint(
                           painter: WaveformPainter(
                             _levels,
-                            CommonColors.colorPrimary!,
+                            CommonColors.colorPrimary2!,
                           ),
                         ),
                       ),

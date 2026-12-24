@@ -15,6 +15,7 @@ import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/advanceRequest/advanc
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/advanceRequest/model/advanecRequestJsonParams.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/waveformPainter.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/waveformPlayer.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:record/record.dart';
 
 class AdvanceRequestPage extends StatefulWidget {
@@ -338,7 +339,8 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
         Row(
           children: [
             Icon(icon,
-                size: SizeConfig.smallTextSize, color: const Color(0xFF64748B)),
+                size: SizeConfig.smallTextSize,
+                color: CommonColors.colorPrimary2),
             const SizedBox(width: 6),
             Text.rich(
               TextSpan(
@@ -347,8 +349,8 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
                     text: label,
                     style: TextStyle(
                       fontSize: SizeConfig.smallTextSize,
-                      fontWeight: FontWeight.w500,
-                      color: CommonColors.darkCyanBlue!,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black!,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -450,18 +452,26 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
                         horizontal: SizeConfig.horizontalPadding,
                         vertical: SizeConfig.verticalPadding),
                     decoration: BoxDecoration(
-                      color: CommonColors.colorPrimary!
-                          .withAlpha((0.3 * 255).toInt()),
+                      color: CommonColors.colorPrimary2,
                       borderRadius: BorderRadius.all(
                         Radius.circular(SizeConfig.mediumRadius),
                       ),
                     ),
                     child: Row(
                       children: [
-                        Icon(
-                          Icons.local_shipping_outlined,
-                          color: CommonColors.colorPrimary!,
-                          size: SizeConfig.largeIconSize,
+                        Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: const Color(
+                                0XFFFBCEB1), // soft cream/peach square backing
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Icon(
+                            Symbols
+                                .local_shipping, // filled truck icon (closest to the second screenshot)
+                            color: CommonColors.colorPrimary!,
+                            size: SizeConfig.largeIconSize,
+                          ),
                         ),
                         SizedBox(width: SizeConfig.smallHorizontalSpacing),
                         Column(
@@ -473,14 +483,14 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
                               style: TextStyle(
                                 fontSize: SizeConfig.smallTextSize,
                                 fontWeight: FontWeight.w600,
-                                color: CommonColors.appBarColor,
+                                color: CommonColors.white,
                               ),
                             ),
                             Text(
                               'Vehicle No. : ${tripExpenseModel.vehicleno} ',
                               style: TextStyle(
                                 fontSize: SizeConfig.smallTextSize,
-                                color: CommonColors.appBarColor,
+                                color: CommonColors.white,
                               ),
                             ),
                           ],
@@ -491,23 +501,32 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
                   SizedBox(height: SizeConfig.mediumVerticalSpacing),
                   // Date and Time row
                   _buildFormField(
-                    label: "Amount required (₹)",
-                    isRequired: false,
-                    icon: Icons.inventory_2_outlined,
-                    child: TextFormField(
-                      controller: _amtController,
-                      style: TextStyle(
+                      label: "How much do you need?",
+                      isRequired: false,
+                      icon: Icons.inventory_2_outlined,
+                      child: TextFormField(
+                        controller: _amtController,
+                        keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true),
+                        style: TextStyle(
                           color: CommonColors.appBarColor,
-                          fontSize: SizeConfig.mediumTextSize),
-                      decoration: _inputDecoration("Enter Amount "),
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Please enter amount';
-                        }
-                        return null;
-                      },
-                    ),
-                  ),
+                          fontSize: SizeConfig.mediumTextSize,
+                        ),
+                        decoration: _inputDecoration("Enter Amount ").copyWith(
+                          prefixText: '₹ ',
+                          prefixStyle: TextStyle(
+                            color: CommonColors.colorPrimary2,
+                            fontSize: SizeConfig.mediumTextSize,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter amount';
+                          }
+                          return null;
+                        },
+                      )),
                   SizedBox(height: SizeConfig.mediumVerticalSpacing),
                   _buildSpeechNoteSection()
                 ],
@@ -523,12 +542,12 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
                 validateUnDeliveryForm();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: CommonColors.colorPrimary,
+                backgroundColor: CommonColors.colorPrimary2,
                 foregroundColor: CommonColors.White,
                 padding: EdgeInsets.symmetric(
                     vertical: SizeConfig.smallHorizontalPadding),
                 side: BorderSide(
-                  color: CommonColors.colorPrimary!,
+                  color: CommonColors.colorPrimary2,
                   width: 2,
                 ),
                 shape: RoundedRectangleBorder(
@@ -536,13 +555,33 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
                 ),
                 elevation: 0,
               ),
-              child: Text(
-                'Submit Request',
-                style: TextStyle(
-                  color: CommonColors.white,
-                  fontSize: SizeConfig.mediumTextSize,
-                  fontWeight: FontWeight.w500,
-                ),
+              child: ValueListenableBuilder<TextEditingValue>(
+                valueListenable: _amtController,
+                builder: (context, value, _) {
+                  final rawText = value.text.trim();
+                  final amountLabel = rawText.isEmpty ? '₹0' : '₹$rawText';
+
+                  return Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Submit Request · $amountLabel',
+                        style: TextStyle(
+                          color: CommonColors.white,
+                          fontSize: SizeConfig.mediumTextSize,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Icon(
+                        Icons.arrow_forward,
+                        color: CommonColors.white,
+                        size: SizeConfig.mediumTextSize,
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
           ),
@@ -605,12 +644,12 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
             decoration: BoxDecoration(
               color: _isRecording
                   ? Colors.red.withAlpha(25)
-                  : CommonColors.blue600!.withAlpha(25),
+                  : CommonColors.colorPrimary2,
               shape: BoxShape.circle,
             ),
             child: Icon(
               _isRecording ? Icons.stop : Icons.mic,
-              color: _isRecording ? Colors.red : CommonColors.blue600!,
+              color: _isRecording ? Colors.red : CommonColors.white!,
               size: 25,
             ),
           ),
