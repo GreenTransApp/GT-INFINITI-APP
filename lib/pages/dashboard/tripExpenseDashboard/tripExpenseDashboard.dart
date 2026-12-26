@@ -15,6 +15,7 @@ import 'package:gtlmd/common/Utils.dart';
 import 'package:gtlmd/common/alertBox/commonAlertDialog.dart';
 import 'package:gtlmd/common/alertBox/loadingAlertWithCancel.dart';
 import 'package:gtlmd/common/commonModel/pageLinkJsonParams.dart';
+import 'package:gtlmd/common/navDrawer/ExpenseNavDrawer.dart';
 import 'package:gtlmd/common/navDrawer/navDrawer.dart';
 import 'package:gtlmd/design_system/size_config.dart';
 import 'package:gtlmd/navigateRoutes/Routes.dart';
@@ -532,26 +533,27 @@ GlobalKey<TripExpensListPageState> tripExpenseListKey = GlobalKey();
       return Scaffold(
           appBar: AppBar(
          
-            backgroundColor: CommonColors.colorPrimary,
-          
+            backgroundColor: CommonColors.expenseThemeColor,
+            centerTitle: true,
+            title: Text("GTInfiniti Driver",style: TextStyle(color: CommonColors.white),),
             leading: Builder(builder: (context) {
               return IconButton(
                   onPressed: () {
                     Scaffold.of(context).openDrawer();
                   },
                   icon: CircleAvatar(
-                    backgroundColor: CommonColors.White,
+                    backgroundColor: Colors.white.withAlpha(35),
                     child: Icon(
                       Icons.menu,
                       size: SizeConfig.largeIconSize,
-                      color: CommonColors.colorPrimary,
+                      color: CommonColors.white,
                     ),
                   ));
             }),
             actions: [
             SizedBox(width: SizeConfig.smallHorizontalSpacing),
               Badge(
-                backgroundColor: CommonColors.white,
+                backgroundColor: Colors.orange,
                 label: Text(
                   // '${countModel.totalcount ?? 0}',
                   '',
@@ -563,9 +565,9 @@ GlobalKey<TripExpensListPageState> tripExpenseListKey = GlobalKey();
                     minimumSize: const WidgetStatePropertyAll(Size(40, 40)),
                     padding: const WidgetStatePropertyAll(EdgeInsets.all(12)),
                     backgroundColor:
-                        WidgetStatePropertyAll(CommonColors.colorPrimary2),
+                        WidgetStatePropertyAll(CommonColors.white!.withAlpha(35)),
                     side: WidgetStatePropertyAll(
-                      BorderSide(color: CommonColors.colorPrimary2),
+                      BorderSide(color: CommonColors.white!.withAlpha(35)),
                     ),
                     shape: WidgetStatePropertyAll(
                       RoundedRectangleBorder(
@@ -592,12 +594,12 @@ GlobalKey<TripExpensListPageState> tripExpenseListKey = GlobalKey();
                ],
           ),
        
-          drawer: const SideMenu(),
+          drawer: const ExpenseNavDrawer(),
         
           body: 
            Column(
                   children: [
-                    attendanceInfo(),
+                    // attendanceInfo(),
                     Expanded(
                       child: TripExpensListPage(
                         key: tripExpenseListKey,

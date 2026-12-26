@@ -7,8 +7,8 @@ import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/TripExpense/tripExpen
 
 class TripExpenseViewModel extends BaseViewModel {
    TripExpenseRepository _repo = TripExpenseRepository();
-  StreamController<List<TripExpenseModel>> tripsListData =
-      StreamController<List<TripExpenseModel>>();
+  StreamController<TripExpenseModel> tripsListData =
+      StreamController<TripExpenseModel>();
   StreamController<List<ExpenseHistoryModel>> requestHistoryList =
       StreamController<List<ExpenseHistoryModel>>();
   StreamController<bool> viewDialog = StreamController();

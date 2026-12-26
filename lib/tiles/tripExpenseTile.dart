@@ -519,7 +519,7 @@ class TripExpenseTile extends StatelessWidget {
           icon: Icons.account_balance_wallet_outlined,
           color: CommonColors.white!,
           // background: CommonColors.colorPrimary2,
-          background: const Color.fromARGB(255, 14, 81, 198),
+          background: CommonColors.expenseThemeColor!,
           textColor: CommonColors.white!,
 
           onTap: () {

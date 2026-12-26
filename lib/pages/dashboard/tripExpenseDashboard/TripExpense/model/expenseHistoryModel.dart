@@ -7,6 +7,7 @@ class ExpenseHistoryModel {
   String? speechnote;
   String? passedtime;
   String? executivecontactno;
+  bool? hasAudioContent;
 
   ExpenseHistoryModel({
     this.transactionno,
@@ -17,6 +18,7 @@ class ExpenseHistoryModel {
     this.speechnote,
     this.passedtime,
     this.executivecontactno,
+    this.hasAudioContent,
   });
 
   factory ExpenseHistoryModel.fromJson(Map<String, dynamic> json) {
@@ -30,6 +32,9 @@ class ExpenseHistoryModel {
       speechnote: json['speechnote']?.toString() ?? '',
       passedtime: json['passedtime']?.toString() ?? '',
       executivecontactno: json['executivecontactno']?.toString() ?? '',
+      hasAudioContent: json['hasAudioContent'] == true ||
+    json['hasAudioContent']?.toString().toLowerCase() == 'true' ||
+    json['hasAudioContent']?.toString() == '1',
     );
   }
 
@@ -42,7 +47,8 @@ class ExpenseHistoryModel {
       'status': status,
       'speechnote': speechnote,
       'passedtime': passedtime,
-      'executivecontactno': executivecontactno
+      'executivecontactno': executivecontactno,
+      'hasAudioContent': hasAudioContent
     };
   }
 }

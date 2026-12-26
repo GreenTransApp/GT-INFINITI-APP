@@ -345,6 +345,8 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
       "prmjsondatastr": jsonEncode(param),
       "prmloginbranchcode": savedUser.loginbranchcode.toString(),
       "prmlogindivisionid": savedUser.logindivisionid.toString(),
+       "prmspeedchfilepath":
+          isNullOrEmpty(_speechNoteBase64) ? "" : _speechNoteBase64.toString(),
       "prmexpenseimagesstr": expenseImagesBase64,
       "prmusercode": savedUser.usercode.toString(),
       "prmmenucode": "GTI_GTAPP_TRIPEXPENSE",
@@ -450,16 +452,16 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
           vertical: SizeConfig.smallVerticalPadding),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(SizeConfig.mediumRadius),
-        borderSide: BorderSide(color: CommonColors.grey600!),
+        borderSide: BorderSide(color: CommonColors.expenseThemeColor!),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(SizeConfig.mediumRadius),
-        borderSide: BorderSide(color: CommonColors.grey600!),
+        borderSide: BorderSide(color: CommonColors.expenseThemeColor!),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(SizeConfig.mediumRadius),
         borderSide:
-            BorderSide(color: CommonColors.primaryColorShade!, width: 1.5),
+            BorderSide(color: CommonColors.expenseThemeColor!, width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(SizeConfig.mediumRadius),
@@ -478,7 +480,7 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
     bool isSmallDevice = screenWidth <= 360;
     return Scaffold(
         appBar: AppBar(
-          backgroundColor: CommonColors.colorPrimary,
+          backgroundColor: CommonColors.expenseThemeColor,
           foregroundColor: CommonColors.White,
           elevation: 0,
           title: Text(
@@ -511,7 +513,7 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                       top: SizeConfig.smallVerticalSpacing,
                     ),
                     decoration: BoxDecoration(
-                      color: CommonColors.colorPrimary2,
+                      color: CommonColors.expenseThemeColor,
                       borderRadius: BorderRadius.all(
                         Radius.circular(SizeConfig.mediumRadius),
                       ),
@@ -546,6 +548,13 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                             ),
                             Text(
                               'Vehicle No. : ${tripExpenseModel.vehicleno} ',
+                              style: TextStyle(
+                                fontSize: SizeConfig.smallTextSize,
+                                color: CommonColors.white,
+                              ),
+                            ),
+                            Text(
+                              'Driver : ${savedUser.displayusername.toString()} ',
                               style: TextStyle(
                                 fontSize: SizeConfig.smallTextSize,
                                 color: CommonColors.white,
@@ -605,12 +614,12 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                 validateUnDeliveryForm();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: CommonColors.colorPrimary2,
+                backgroundColor: CommonColors.expenseThemeColor,
                 foregroundColor: CommonColors.White,
                 padding: EdgeInsets.symmetric(
                     vertical: SizeConfig.smallHorizontalPadding),
                 side: BorderSide(
-                  color: CommonColors.colorPrimary2,
+                  color: CommonColors.expenseThemeColor!,
                   width: 2,
                 ),
                 shape: RoundedRectangleBorder(
@@ -756,7 +765,7 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                 height: 56,
                 width: 56,
                 decoration: BoxDecoration(
-                  color: CommonColors.colorPrimary2.withAlpha(40),
+                  color: CommonColors.expenseThemeColor!.withAlpha(40),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(Icons.add_a_photo_outlined,
@@ -786,7 +795,7 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
                 icon: const Icon(Icons.upload_outlined, size: 18),
                 label: const Text('Add Photos'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: CommonColors.colorPrimary2,
+                  backgroundColor: CommonColors.expenseThemeColor,
                   foregroundColor: CommonColors.White,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
@@ -913,7 +922,7 @@ class _UploadExpensePageState extends State<UploadExpensePage> {
             decoration: BoxDecoration(
               color: _isRecording
                   ? Colors.red.withAlpha(25)
-                  : CommonColors.colorPrimary2,
+                  : CommonColors.expenseThemeColor,
               shape: BoxShape.circle,
             ),
             child: Icon(

@@ -384,16 +384,16 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
           vertical: SizeConfig.smallVerticalPadding),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(SizeConfig.mediumRadius),
-        borderSide: BorderSide(color: CommonColors.grey600!),
+        borderSide: BorderSide(color: CommonColors.expenseThemeColor!,width: 2),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(SizeConfig.mediumRadius),
-        borderSide: BorderSide(color: CommonColors.grey600!),
+        borderSide: BorderSide(color: CommonColors.expenseThemeColor!,width: 2),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(SizeConfig.mediumRadius),
         borderSide:
-            BorderSide(color: CommonColors.primaryColorShade!, width: 1.5),
+            BorderSide(color: CommonColors.expenseThemeColor!, width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(SizeConfig.mediumRadius),
@@ -422,7 +422,7 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
     bool isSmallDevice = screenWidth <= 360;
     return Scaffold(
         appBar: AppBar(
-          backgroundColor: CommonColors.colorPrimary,
+          backgroundColor: CommonColors.expenseThemeColor,
           foregroundColor: CommonColors.White,
           elevation: 0,
           title: Text(
@@ -452,7 +452,7 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
                         horizontal: SizeConfig.horizontalPadding,
                         vertical: SizeConfig.verticalPadding),
                     decoration: BoxDecoration(
-                      color: CommonColors.colorPrimary2,
+                      color: CommonColors.expenseThemeColor,
                       borderRadius: BorderRadius.all(
                         Radius.circular(SizeConfig.mediumRadius),
                       ),
@@ -493,6 +493,13 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
                                 color: CommonColors.white,
                               ),
                             ),
+                            Text(
+                              'Driver : ${savedUser.displayusername.toString()} ',
+                              style: TextStyle(
+                                fontSize: SizeConfig.smallTextSize,
+                                color: CommonColors.white,
+                              ),
+                            ),
                           ],
                         ),
                       ],
@@ -513,11 +520,16 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
                           fontSize: SizeConfig.mediumTextSize,
                         ),
                         decoration: _inputDecoration("Enter Amount ").copyWith(
-                          prefixText: '₹ ',
-                          prefixStyle: TextStyle(
-                            color: CommonColors.colorPrimary2,
-                            fontSize: SizeConfig.mediumTextSize,
-                            fontWeight: FontWeight.w500,
+                           prefix: Padding(
+                            padding: const EdgeInsets.only(right: 4),
+                            child: Text(
+                              '₹',
+                              style: TextStyle(
+                                color: CommonColors.colorPrimary2,
+                                fontSize: SizeConfig.mediumTextSize,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                           ),
                         ),
                         validator: (value) {
@@ -542,12 +554,12 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
                 validateUnDeliveryForm();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: CommonColors.colorPrimary2,
+                backgroundColor: CommonColors.expenseThemeColor,
                 foregroundColor: CommonColors.White,
                 padding: EdgeInsets.symmetric(
                     vertical: SizeConfig.smallHorizontalPadding),
                 side: BorderSide(
-                  color: CommonColors.colorPrimary2,
+                  color: CommonColors.expenseThemeColor!,
                   width: 2,
                 ),
                 shape: RoundedRectangleBorder(
@@ -644,7 +656,7 @@ class _AdvanceRequestPageState extends State<AdvanceRequestPage> {
             decoration: BoxDecoration(
               color: _isRecording
                   ? Colors.red.withAlpha(25)
-                  : CommonColors.colorPrimary2,
+                  : CommonColors.expenseThemeColor,
               shape: BoxShape.circle,
             ),
             child: Icon(

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 class CommonColors {
   // static Color? colorPrimary = Color.fromARGB(255, 41, 52, 171); // hex #2934AB
   static Color? colorPrimary = Color.fromARGB(255, 254, 89, 1); // hex #FE5901
+  static Color? expenseThemeColor = Color.fromARGB(255, 14, 81, 198); // hex #FE5901
   // static Color? colorSecondary = Colors.blue[900];
   static Color? colorSecondary = Color.fromARGB(255, 254, 89, 3);
   static Color? colorBottomNav = Color.fromARGB(255, 245, 245, 245);

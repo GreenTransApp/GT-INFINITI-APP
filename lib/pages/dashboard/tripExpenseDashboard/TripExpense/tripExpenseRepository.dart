@@ -12,7 +12,7 @@ import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/TripExpense/model/tri
 import 'package:gtlmd/service/connectionCheckService.dart';
 
 class TripExpenseRepository extends BaseRepository {
-  StreamController<List<TripExpenseModel>> tripsListData = StreamController();
+  StreamController<TripExpenseModel> tripsListData = StreamController();
   StreamController<List<ExpenseHistoryModel>> requestHistoryList = StreamController();
   StreamController<bool> viewDialog = StreamController();
 
@@ -31,9 +31,9 @@ class TripExpenseRepository extends BaseRepository {
               for (final entry in entries) {
                 if (entry.key == "Table") {
                   List<dynamic> list1 = entry.value;
-                  List<TripExpenseModel> resultList = List.generate(
-                      list1.length, (index) => TripExpenseModel.fromJson(list1[index]));
-                  tripsListData.add(resultList);
+                   List<TripExpenseModel> resultList = List.generate(list1.length,
+                  (index) => TripExpenseModel.fromJson(list1[index]));
+              tripsListData.add(resultList[0]);
                 }else if(entry.key == "Table1"){
                   List<dynamic> list1 = entry.value;
                   List<ExpenseHistoryModel> resultList = List.generate(

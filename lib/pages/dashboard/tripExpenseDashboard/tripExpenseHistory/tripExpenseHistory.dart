@@ -10,6 +10,7 @@ import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/TripExpense/model/exp
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/TripExpense/model/tripExpenseModel.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/advanceRequest/advanceRequestViewModel.dart';
 import 'package:gtlmd/pages/dashboard/tripExpenseDashboard/tripExpenseHistory/tripExpenseHistoryViewModel.dart';
+import 'package:http/http.dart' as http;
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -31,22 +32,28 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
   List<ExpenseHistoryModel> _requestHistoryList = List.empty(growable: true);
   String _selectedFilter = 'All';
 
-  final List<String> _filters = [
-    'All',
-    'Advance',
-    'Expense',
-  ];
+ List<String> get _filters {
+  final types = _requestHistoryList
+      .map((item) => (item.transactiontype ?? '').trim())
+      .where((type) => type.isNotEmpty)
+      .toSet()
+      .toList();
+
+  types.sort();
+
+  return ['All', ...types];
+}
 
   List<ExpenseHistoryModel> get _filteredHistoryList {
-    if (_selectedFilter == 'All') {
-      return _requestHistoryList;
-    }
-
-    return _requestHistoryList.where((item) {
-      return (item.transactiontype ?? '').toLowerCase() ==
-          _selectedFilter.toLowerCase();
-    }).toList();
+  if (_selectedFilter == 'All') {
+    return _requestHistoryList;
   }
+
+  return _requestHistoryList.where((item) {
+    return (item.transactiontype ?? '').trim().toLowerCase() ==
+        _selectedFilter.trim().toLowerCase();
+  }).toList();
+}
 
   final AudioPlayer _audioPlayer = AudioPlayer();
 
@@ -56,6 +63,8 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
   bool _isAudioPlaying = false;
   bool _isAudioLoading = false;
   String? _currentAudioUrl;
+  bool hasAudioContent = false;
+
 
   Future<void> _playVoiceNote(String url) async {
     try {
@@ -95,6 +104,17 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
     }
   }
 
+Future<bool> hasAudioContentFromUrl(String audioUrl) async {
+  try {
+    final response = await http.get(Uri.parse(audioUrl));
+
+    return response.statusCode == 200 &&
+        response.bodyBytes.isNotEmpty;
+  } catch (e) {
+    return false;
+  }
+}
+
   @override
   void initState() {
     super.initState();
@@ -125,10 +145,25 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
       }
     });
 
-    viewModel.requestHistoryList.stream.listen((data) {
-      setState(() {
-        _requestHistoryList = data;
-      });
+    viewModel.requestHistoryList.stream.listen((data) async {
+      // setState(() {
+      //   _requestHistoryList = data;
+        
+      // });
+       for (var item in data) {
+    final audioUrl = (item.speechnote ?? '').trim();
+
+    if (audioUrl.isNotEmpty) {
+      item.hasAudioContent =
+          await hasAudioContentFromUrl(audioUrl);
+    }
+  }
+
+  if (mounted) {
+    setState(() {
+      _requestHistoryList = data;
+    });
+  }
     });
   }
 
@@ -198,7 +233,7 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F6FA),
       appBar: AppBar(
-        backgroundColor: CommonColors.colorPrimary,
+        backgroundColor: CommonColors.expenseThemeColor,
         foregroundColor: CommonColors.White,
         elevation: 0,
         centerTitle: false,
@@ -269,7 +304,7 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
       ),
       padding: EdgeInsets.all(SizeConfig.horizontalPadding),
       decoration: BoxDecoration(
-        color: CommonColors.colorPrimary2,
+        color: CommonColors.expenseThemeColor,
         borderRadius: BorderRadius.circular(SizeConfig.mediumRadius + 4),
         border: Border.all(
           color: CommonColors.colorPrimary!.withAlpha(25),
@@ -397,11 +432,16 @@ class _TripExpenseHistoryPageState extends State<TripExpenseHistoryPage> {
 
 
 Widget _buildFilterTabs() {
-  final Map<String, int> filterCounts = {
-    'All': 1,
-    'Advance': 1,
-    'Expense': 0,
-  };
+  int getFilterCount(String filter) {
+    if (filter == 'All') {
+      return _requestHistoryList.length;
+    }
+
+    return _requestHistoryList.where((item) {
+      return (item.transactiontype ?? '').trim().toLowerCase() ==
+          filter.trim().toLowerCase();
+    }).length;
+  }
 
   return Padding(
     padding: EdgeInsets.symmetric(
@@ -418,7 +458,7 @@ Widget _buildFilterTabs() {
       child: Row(
         children: _filters.map((filter) {
           final isSelected = _selectedFilter == filter;
-          final count = filterCounts[filter] ?? 0;
+          final count = getFilterCount(filter);
 
           return Expanded(
             child: InkWell(
@@ -427,6 +467,7 @@ Widget _buildFilterTabs() {
                   _selectedFilter = filter;
                 });
               },
+              borderRadius: BorderRadius.circular(14),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
                 curve: Curves.easeInOut,
@@ -461,36 +502,26 @@ Widget _buildFilterTabs() {
                                 : Colors.grey.shade600,
                           ),
                         ),
-
                         const SizedBox(width: 8),
-
-                        if (isSelected)
-                          Container(
-                            width: 34,
-                            height: 34,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: CommonColors.colorPrimary,
-                              shape: BoxShape.circle,
-                            ),
-                            child: Text(
-                              count.toString(),
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 15,
-                              ),
-                            ),
-                          )
-                        else
-                          Text(
+                        Container(
+                          padding: const EdgeInsets.all(7),
+                          decoration: BoxDecoration(
+                            color: isSelected
+                                ? CommonColors.expenseThemeColor
+                                : Colors.grey.shade300,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Text(
                             count.toString(),
                             style: TextStyle(
-                              fontSize: SizeConfig.mediumTextSize,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.grey.shade600,
+                              color: isSelected
+                                  ? Colors.white
+                                  : Colors.grey.shade700,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 12,
                             ),
                           ),
+                        ),
                       ],
                     ),
                   ),
@@ -503,7 +534,6 @@ Widget _buildFilterTabs() {
     ),
   );
 }
-
   Color _getStatusColor(String? status) {
     switch ((status ?? '').toLowerCase()) {
       case 'submitted':
@@ -668,7 +698,9 @@ Widget _buildFilterTabs() {
                       ),
           
                       // Voice note
-                      if (audioUrl.isNotEmpty) ...[
+                      
+                      // if (audioUrl.isNotEmpty) ...[
+                      if (audioUrl.isNotEmpty && item.hasAudioContent!) ...[
                         const SizedBox(height: 12),
           
                         Row(

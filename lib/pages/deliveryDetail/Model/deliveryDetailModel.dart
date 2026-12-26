@@ -60,6 +60,7 @@ class DeliveryDetailModel {
   String? cngraddress;
   String? cngrmobileno;
   String? issplitorder;
+  String? ismawb;
   
 
   DeliveryDetailModel(
@@ -121,6 +122,7 @@ class DeliveryDetailModel {
        this.cngraddress,
        this.cngrmobileno,
        this.issplitorder,
+       this.ismawb
       });
 
   factory DeliveryDetailModel.fromJson(Map<String, dynamic> json) {
@@ -183,6 +185,7 @@ class DeliveryDetailModel {
       cngraddress: json['cngraddress'],
       cngrmobileno: json['cngrmobileno'],
       issplitorder: json['issplitorder'],
+      ismawb: json['ismawb'],
     );
   }
 
@@ -246,6 +249,7 @@ class DeliveryDetailModel {
       'cngraddress': cngraddress,
       'cngrmobileno': cngrmobileno,
       'issplitorder': issplitorder,
+      'ismawb': ismawb,
     
     };
   }

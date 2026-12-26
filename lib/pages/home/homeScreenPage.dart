@@ -82,7 +82,7 @@ class _HomeScreen extends State<HomeScreen>
   final locationService = LocationService();
   // final authService = AuthenticationService();
   bool showLocationWarning = false;
-  int _selectedIndex = 3;
+  int _selectedIndex = 2;
   GlobalKey<AllocatedRouteWidgetState> allotedRouteKey = GlobalKey();
   GlobalKey<DrsselectionBottomSheetState> drsSelectionKey = GlobalKey();
   GlobalKey<RunningTripsState> runningTripsKey = GlobalKey();
